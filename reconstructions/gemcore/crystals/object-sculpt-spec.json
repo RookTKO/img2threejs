@@ -1,0 +1,2117 @@
+{
+  "targetName": "GemCore Crystal Cluster",
+  "targetId": "gemcore-crystal-cluster",
+  "schemaVersion": "2.1",
+  "terminologyProfile": {
+    "domain": "real-time procedural Three.js asset",
+    "geometryTerms": [
+      "silhouette",
+      "topology",
+      "primitive",
+      "bevel",
+      "chamfer",
+      "taper",
+      "bend",
+      "boolean cut",
+      "edge loop",
+      "surface normal",
+      "displacement"
+    ],
+    "materialTerms": [
+      "albedo",
+      "baseColor",
+      "roughness",
+      "metalness",
+      "normal map",
+      "bump map",
+      "ambient occlusion",
+      "cavity dirt",
+      "edge wear",
+      "clearcoat"
+    ],
+    "lightingTerms": [
+      "key light",
+      "fill light",
+      "rim light",
+      "HDRI/environment reflection",
+      "contact shadow"
+    ],
+    "descriptionRule": "Use measurable 3D graphics terms. Avoid vague words unless they are paired with concrete geometry/material/shader parameters."
+  },
+  "sourceImage": "reconstructions/gemcore/references/library-capsule-2x.jpg",
+  "referenceCamera": {
+    "solved": false,
+    "fovDegrees": 40.0,
+    "aspect": 1.0,
+    "orientation": {
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "roll": 0.0
+    },
+    "positionHint": [
+      0.0,
+      0.0,
+      3.0
+    ],
+    "note": "For likeness work, solve the reference camera (forge/stage1_intake/solve_camera_pose.py) so the review render aligns with the photo and the reference can be projected. Confirm by overlay review."
+  },
+  "suitability": "conditional",
+  "scores": {
+    "object_isolation": 2,
+    "silhouette_readability": 2,
+    "depth_inference": 2,
+    "primitive_decomposition": 3,
+    "material_procedurality": 2,
+    "occlusion_risk": 1,
+    "interaction_fit": 2
+  },
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "crystalline ore cluster",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "organic",
+        "sculptural",
+        "hard-surface"
+      ],
+      "structureKind": [
+        "compound object",
+        "repeated modules"
+      ],
+      "motionPotential": [
+        "static prop",
+        "destructible",
+        "effect-emitter"
+      ],
+      "materialFamilies": [
+        "stone",
+        "mixed"
+      ],
+      "notes": "Purple jagged host rock with golden-yellow crystal spikes from the GemCore library capsule."
+    },
+    "complexity": {
+      "tier": "moderate",
+      "scores": {
+        "silhouetteComplexity": 2,
+        "componentCount": 2,
+        "hierarchyDepth": 1,
+        "repetitionDensity": 2,
+        "materialLayerCount": 2,
+        "localDetailDensity": 2,
+        "occlusionRisk": 1,
+        "actionReadinessNeed": 1
+      },
+      "estimatedCounts": {
+        "macroComponents": 2,
+        "mesoComponents": 3,
+        "microFeatureGroups": 2,
+        "materialLayers": 2,
+        "repetitionSystems": 0,
+        "reviewViewpoints": 3
+      },
+      "reasoning": [
+        "A host rock plus a family of repeated crystal spikes is a moderate compound object with one repetition system.",
+        "Spike directions are only known from the illustrated front; backsides are inferred as similar facets."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "moderate",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": false,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "A host rock plus a family of repeated crystal spikes is a moderate compound object with one repetition system."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "component-zones",
+      "targetMinDetails": 6,
+      "note": "Every identity-defining mark maps to a localFeature or material localOverride.",
+      "details": [
+        {
+          "id": "c-rock-jag",
+          "kind": "ridge",
+          "region": {
+            "x": 0.05,
+            "y": 0.68,
+            "width": 0.5,
+            "height": 0.28
+          },
+          "affects": [
+            "silhouette"
+          ],
+          "scale": 0.12,
+          "evidenceRef": "host-rock",
+          "confidence": 0.84,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "rock-jag"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "c-facet",
+          "kind": "bevel",
+          "region": {
+            "x": 0.18,
+            "y": 0.62,
+            "width": 0.22,
+            "height": 0.2
+          },
+          "affects": [
+            "highlight"
+          ],
+          "scale": 0.04,
+          "evidenceRef": "gold-spikes",
+          "confidence": 0.82,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "crystal-facet"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "c-gloss",
+          "kind": "gloss",
+          "region": {
+            "x": 0.22,
+            "y": 0.6,
+            "width": 0.12,
+            "height": 0.1
+          },
+          "affects": [
+            "roughness"
+          ],
+          "scale": 0.03,
+          "evidenceRef": "gold-spikes",
+          "confidence": 0.78,
+          "mapsTo": {
+            "type": "localOverride",
+            "ref": "facet-spec"
+          },
+          "realization": "map-only"
+        },
+        {
+          "id": "c-root",
+          "kind": "seam",
+          "region": {
+            "x": 0.16,
+            "y": 0.74,
+            "width": 0.2,
+            "height": 0.08
+          },
+          "affects": [
+            "form"
+          ],
+          "scale": 0.03,
+          "evidenceRef": "host-rock",
+          "confidence": 0.8,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "spike-root"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "c-outline",
+          "kind": "contour",
+          "region": {
+            "x": 0.04,
+            "y": 0.62,
+            "width": 0.55,
+            "height": 0.34
+          },
+          "affects": [
+            "silhouette"
+          ],
+          "scale": 0.02,
+          "evidenceRef": "full-object",
+          "confidence": 0.9,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "toon-outline"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "c-emissive",
+          "kind": "emissive",
+          "region": {
+            "x": 0.2,
+            "y": 0.58,
+            "width": 0.16,
+            "height": 0.12
+          },
+          "affects": [
+            "emissive"
+          ],
+          "scale": 0.04,
+          "evidenceRef": "gold-spikes",
+          "confidence": 0.74,
+          "mapsTo": {
+            "type": "localOverride",
+            "ref": "crystal-glow"
+          },
+          "realization": "map-only"
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "reconstructions/gemcore/references/library-capsule-2x.jpg"
+  },
+  "qualityContract": {
+    "qualityBar": "moderate",
+    "definitionOfDone": [
+      "Purple host rock plus golden spikes read as the illustrated ore cluster.",
+      "Spikes are detachable fracture pieces; host remains a named pivot.",
+      "Cel outline and flat fills; no photographic projection."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 2,
+      "mesoComponents": 3,
+      "microFeatureGroups": 2,
+      "materialLayers": 2,
+      "repetitionSystems": 0,
+      "reviewViewpoints": 3
+    },
+    "featureGroups": [
+      {
+        "id": "purple-host",
+        "name": "Purple host rock mass",
+        "required": true,
+        "qualityCriteria": [
+          "Jagged low-poly mass, not a sphere.",
+          "Magenta/purple cel fill with black outline."
+        ],
+        "evidenceRefs": [
+          "host-rock"
+        ],
+        "failureModes": [
+          "smooth boulder",
+          "grey rock"
+        ]
+      },
+      {
+        "id": "gold-spikes",
+        "name": "Golden crystal spikes",
+        "required": true,
+        "qualityCriteria": [
+          "Elongated faceted spikes grow out of the host.",
+          "Yellow albedo distinct from hull yellow."
+        ],
+        "evidenceRefs": [
+          "gold-spikes"
+        ],
+        "failureModes": [
+          "identical cones in a grid",
+          "textured photo cards"
+        ]
+      },
+      {
+        "id": "cluster-density",
+        "name": "Irregular cluster density",
+        "required": true,
+        "qualityCriteria": [
+          "Spike directions vary.",
+          "Smaller shards instance around the three hero spikes."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "one crystal",
+          "perfect radial symmetry"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ],
+    "mustNotDo": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "qualityTargets": {
+    "targetFidelity": 0.7,
+    "mustMatch": [
+      "Purple host rock plus golden spikes read as the illustrated ore cluster.",
+      "Spikes are detachable fracture pieces; host remains a named pivot.",
+      "Cel outline and flat fills; no photographic projection."
+    ],
+    "niceToHave": [
+      "micro scratches, stains, chips, and dirt masks",
+      "secondary lighting match"
+    ],
+    "fpsTarget": 60,
+    "reviewViewpoints": [
+      "front",
+      "three-quarter",
+      "right",
+      "rear"
+    ]
+  },
+  "selfCorrectLoop": {
+    "enabled": true,
+    "visualAcceptance": {
+      "reviewer": "ai-vision",
+      "threshold": 0.7,
+      "comparisonArtifactRequired": true,
+      "layerScoresRequired": true,
+      "codePixelDiffIsAcceptanceAuthority": false,
+      "scoringRule": "AI vision must inspect a side-by-side reference/render sheet and score the current pass from 0 to 1. Pixel-diff code may assist diagnostics but cannot approve a pass.",
+      "requiredLayerScores": [
+        "silhouetteProportion",
+        "componentStructure",
+        "formDetail",
+        "materialSurface",
+        "lightingCamera"
+      ],
+      "featureReviewPolicy": {
+        "enabled": true,
+        "reviewUnit": "semantic-subsystem",
+        "maxCriticalFeaturesPerPass": 5,
+        "maxImportantFeaturesPerPass": 3,
+        "criticalDefaultThreshold": 0.8,
+        "importantAverageThreshold": 0.65,
+        "adaptiveEscalation": true,
+        "singleImagePairOnly": true,
+        "selectionRule": "Choose only the most visually salient, identity-defining, user-prioritized, or high-risk semantic systems. Group repeated parts instead of reviewing every mesh. AI vision scores every selected feature from the same full reference/render pair."
+      }
+    },
+    "reviewAfterPasses": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "allowedActions": [
+      "continue",
+      "refine-spec",
+      "refine-code",
+      "request-input",
+      "stop"
+    ],
+    "specRefineTriggers": [
+      "missing component",
+      "wrong primitive family",
+      "wrong proportions",
+      "material layer under-specified",
+      "local feature not traceable to viewEvidence",
+      "reference ambiguity discovered during implementation"
+    ],
+    "codeRefineTriggers": [
+      "spec is adequate but generated geometry/material does not match",
+      "browser render differs from reference",
+      "performance budget exceeded",
+      "lighting hides geometry or material response"
+    ],
+    "stopCriteria": [
+      "target fidelity reached or user accepts current approximation",
+      "remaining gaps require new reference images or manual art"
+    ],
+    "screenshotPolicy": {
+      "requiredForPasses": [
+        "blockout",
+        "structural-pass",
+        "form-refinement",
+        "material-pass",
+        "surface-pass",
+        "lighting-pass",
+        "interaction-pass"
+      ],
+      "preferredCapture": "in-app-browser-screenshot",
+      "fallbackCapture": "user-supplied-screenshot-path",
+      "minimumEvidence": "Each visual pass needs a reference image, rendered screenshot, side-by-side comparison sheet, AI vision score, layer scores, and critique before choosing continue.",
+      "reviewPairRule": "Compare the same camera/viewpoint whenever possible; do not judge a front reference against a random render angle.",
+      "acceptanceAuthority": "AI vision review of the comparison sheet. Code-generated pixel similarity is not sufficient evidence."
+    }
+  },
+  "featureReviewTargets": [
+    {
+      "id": "host-mass",
+      "name": "Purple host mass",
+      "tier": "critical",
+      "passIds": [
+        "blockout"
+      ],
+      "minimumScore": 0.8,
+      "mustPass": true,
+      "componentRefs": [
+        "host-rock"
+      ],
+      "evidenceRefs": [
+        "host-rock"
+      ]
+    },
+    {
+      "id": "spike-directions",
+      "name": "Hero spike directions",
+      "tier": "critical",
+      "passIds": [
+        "blockout",
+        "structural-pass"
+      ],
+      "minimumScore": 0.8,
+      "mustPass": true,
+      "componentRefs": [
+        "crystal-a",
+        "crystal-b",
+        "crystal-c"
+      ],
+      "evidenceRefs": [
+        "gold-spikes"
+      ]
+    },
+    {
+      "id": "facet-cel-fill",
+      "name": "Faceted gold cel fill",
+      "tier": "critical",
+      "passIds": [
+        "material-pass"
+      ],
+      "minimumScore": 0.75,
+      "mustPass": true,
+      "componentRefs": [
+        "crystal-a"
+      ],
+      "evidenceRefs": [
+        "gold-spikes"
+      ]
+    },
+    {
+      "id": "shard-scatter",
+      "name": "Instanced shard scatter",
+      "tier": "important",
+      "passIds": [
+        "form-refinement"
+      ],
+      "minimumScore": 0.68,
+      "mustPass": false,
+      "componentRefs": [
+        "host-rock"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "break-groups",
+      "name": "Detachable crystal fracture groups",
+      "tier": "important",
+      "passIds": [
+        "interaction-pass"
+      ],
+      "minimumScore": 0.7,
+      "mustPass": false,
+      "componentRefs": [
+        "crystal-a",
+        "crystal-b",
+        "crystal-c"
+      ],
+      "evidenceRefs": [
+        "gold-spikes"
+      ]
+    }
+  ],
+  "sculptPipeline": {
+    "passGateMode": "locked-sequential",
+    "passOrder": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "currentPass": "blockout",
+    "completedPasses": [],
+    "lastCompletedPass": "",
+    "blockedReason": "blockout requires a browser screenshot and self-correction review before structural-pass unlocks",
+    "nextRequiredEvidence": [
+      "blockout browser render screenshot from your agent's browser/screenshot tool",
+      "side-by-side reference/render comparison sheet",
+      "AI vision score >= 0.7 with layer scores and mismatch critique",
+      "critical semantic feature scores from the same image pair meeting their individual thresholds",
+      "reviewHistory entry for blockout with action=continue"
+    ]
+  },
+  "lookDevTargets": {
+    "qualityPriority": "reference-fidelity",
+    "materialPass": {
+      "albedoPaletteRequired": true,
+      "roughnessVariationRequired": true,
+      "normalOrBumpRequired": true,
+      "localOverridesRequired": true,
+      "minimumTextureResolution": 1024,
+      "preferredTextureResolution": 2048,
+      "independentMapChannels": [
+        "albedo",
+        "roughness",
+        "height",
+        "normal",
+        "ambient-occlusion"
+      ],
+      "requiredSurfaceFrequencyBands": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "geometryReliefRequiredWhenSilhouetteAffected": true,
+      "referencePbrExtraction": {
+        "requiredWhenSourceImagePresent": true,
+        "targetThreshold": 0.7,
+        "stopOnLowConfidence": true,
+        "script": "forge/stage1_intake/extract_pbr_evidence.py",
+        "acceptedLimitation": "single-image extraction is reference-derived inference, not exact photogrammetry"
+      },
+      "mustAvoid": [
+        "single flat albedo per material",
+        "uniform roughness",
+        "albedo texture reused as roughness/height/normal/AO",
+        "single-frequency random noise",
+        "plastic-looking smooth bark, stone, cloth, foliage, or aged material",
+        "local color/detail described only in prose without material masks",
+        "claiming exact PBR recovery when confidence is below the target threshold"
+      ]
+    },
+    "lightingPass": {
+      "requiredTerms": [
+        "key light",
+        "fill light",
+        "rim or environment light",
+        "exposure",
+        "tone mapping",
+        "background",
+        "contact shadow"
+      ],
+      "mustAvoid": [
+        "ambient-only lighting",
+        "flat value range",
+        "missing contact shadow",
+        "reference lighting copied without separating material readability"
+      ]
+    },
+    "screenshotReview": [
+      "Compare albedo palette and local color zones.",
+      "Compare roughness/normal/bump response under light.",
+      "Compare cavity dirt, edge wear, stains, moss, scratches, or other local masks.",
+      "Compare key/fill/rim structure, exposure, tone mapping, background, and contact shadows.",
+      "Capture a neutral-light render to verify material readability without reference lighting.",
+      "Capture a grazing-light close-up to expose flat normals, uniform roughness, tiling, and plastic highlights.",
+      "Capture a reference-matched render from the same camera framing as the source."
+    ]
+  },
+  "actionReadiness": {
+    "contract": "Every macro/meso component should be generated as a stable named Object3D pivot node with a mesh child, action metadata, optional sockets, collider proxy, and destruction metadata.",
+    "defaultRigType": "action-ready-static-rig",
+    "rootMotionNode": "root",
+    "requiredComponentFields": [
+      "id",
+      "parent",
+      "transform",
+      "attachment for child appendages, connectors, limbs, tubes, handles, legs, horns, wings, branches, or cables",
+      "actionProfile.animationRole",
+      "actionProfile.pivot",
+      "actionProfile.collider",
+      "actionProfile.destruction"
+    ],
+    "transformChannels": [
+      "translate",
+      "rotate",
+      "scale",
+      "bend",
+      "twist",
+      "detach",
+      "visibility",
+      "material-state"
+    ],
+    "authoringRules": [
+      "Do not collapse independently movable parts into one mesh.",
+      "Put transforms on component pivot groups, not only on raw meshes.",
+      "For attached child parts, put the pivot at the semantic root/socket and build visible geometry from localStart to localEnd.",
+      "Represent hinge, socket, detachable, and breakable intent even when no animation is implemented yet.",
+      "Use simplified collider proxies for runtime physics instead of visual mesh colliders by default."
+    ],
+    "destructionPolicy": {
+      "defaultBreakable": false,
+      "fractureGroupNaming": "Use stable semantic names such as body-shell, left-hinge, glass-panel, branch-segment.",
+      "debrisStrategy": "Prefer detachable component groups and a small number of procedural fragments over random mesh explosion."
+    }
+  },
+  "assumptions": [
+    "Unseen back facets continue the same purple/gold language.",
+    "Smaller shards may be instanced rather than hero-modelled."
+  ],
+  "coordinateFrame": {
+    "front": "+Z",
+    "up": "+Y",
+    "scaleReference": "host width = 1.4"
+  },
+  "silhouette": {
+    "boundingShape": "low irregular mound with upward and outward spikes",
+    "aspectRatios": [
+      "width:height ~ 1.4"
+    ],
+    "symmetry": "asymmetric cluster",
+    "dominantCurves": [
+      "sharp crystal edges",
+      "jagged host silhouette"
+    ],
+    "negativeSpaces": [
+      "gaps between spikes"
+    ],
+    "landmarks": [
+      "longest gold spike",
+      "purple host mass"
+    ]
+  },
+  "viewEvidence": [
+    {
+      "id": "full-object",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0,
+        "units": "normalized"
+      },
+      "observations": [
+        "library capsule"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "id": "host-rock",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.04,
+        "y": 0.66,
+        "width": 0.52,
+        "height": 0.3,
+        "units": "normalized"
+      },
+      "observations": [
+        "purple jagged host"
+      ],
+      "confidence": 0.84
+    },
+    {
+      "id": "gold-spikes",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.14,
+        "y": 0.56,
+        "width": 0.32,
+        "height": 0.26,
+        "units": "normalized"
+      },
+      "observations": [
+        "yellow crystals"
+      ],
+      "confidence": 0.86
+    }
+  ],
+  "componentTree": [
+    {
+      "id": "host-rock",
+      "name": "Purple host rock",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.92,
+      "confidence": 0.84,
+      "primitive": "sphere",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Purple host rock is a discrete comic-style solid assembled from a sphere primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": null,
+      "attachment": null,
+      "dimensions": {
+        "width": 1.4,
+        "height": 0.72,
+        "depth": 1.05,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.4,
+          0.72,
+          1.05
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "spike-bed",
+            "localPosition": [
+              0.0,
+              0.22,
+              0.0
+            ]
+          }
+        ],
+        "collider": {
+          "type": "sphere",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "sphere proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "host-rock",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "host-stone"
+        }
+      },
+      "material": "host-stone",
+      "materialLayers": [
+        "host-stone"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "rock-jag",
+          "kind": "ridge",
+          "description": "Jagged displaced silhouette on the host mass.",
+          "placement": "outer surface",
+          "size": 0.1,
+          "orientation": "object-space",
+          "geometryEffect": true,
+          "materialEffect": false,
+          "confidence": 0.84
+        },
+        {
+          "id": "toon-outline",
+          "kind": "contour",
+          "description": "Black outline.",
+          "placement": "silhouette",
+          "size": 0.02,
+          "orientation": "object-space",
+          "geometryEffect": false,
+          "materialEffect": true,
+          "confidence": 0.9
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(191, 102, 207, 1.0)",
+        "secondaryAlbedo": "rgba(124, 58, 162, 1.0)",
+        "materialClass": "stone",
+        "materialClassConfidence": 0.86
+      }
+    },
+    {
+      "id": "crystal-cluster",
+      "name": "Crystal bed",
+      "level": "macro",
+      "role": "cluster",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Crystal bed is a discrete comic-style solid assembled from a box primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.045,
+          "segments": 3
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "host-rock",
+      "attachment": null,
+      "dimensions": {
+        "width": 0.4,
+        "height": 0.12,
+        "depth": 0.4,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.4,
+          0.12,
+          0.4
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "spike-a",
+            "localPosition": [
+              -0.12,
+              0.08,
+              0.04
+            ]
+          },
+          {
+            "id": "spike-b",
+            "localPosition": [
+              0.1,
+              0.1,
+              -0.06
+            ]
+          },
+          {
+            "id": "spike-c",
+            "localPosition": [
+              0.02,
+              0.12,
+              0.14
+            ]
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "crystal-cluster",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "gold-crystal"
+        }
+      },
+      "material": "gold-crystal",
+      "materialLayers": [
+        "gold-crystal"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(253, 233, 79, 1.0)",
+        "secondaryAlbedo": "rgba(232, 196, 48, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.86
+      }
+    },
+    {
+      "id": "crystal-a",
+      "name": "Hero crystal A",
+      "level": "meso",
+      "role": "crystal",
+      "importance": 0.9,
+      "confidence": 0.84,
+      "primitive": "cone",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Hero crystal A is a discrete comic-style solid assembled from a cone primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "crystal-cluster",
+      "attachment": {
+        "parentSocket": "spike-a",
+        "localStart": [
+          -0.12,
+          0.08,
+          0.04
+        ],
+        "localEnd": [
+          -0.18,
+          0.72,
+          0.08
+        ],
+        "contactType": "embed",
+        "baseRadius": 0.11,
+        "endRadius": 0.01,
+        "embedDepth": 0.04,
+        "gapTolerance": 0.012,
+        "evidenceRefs": [
+          "full-object"
+        ]
+      },
+      "dimensions": {
+        "width": 0.22,
+        "height": 0.7,
+        "depth": 0.22,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          -0.12,
+          0.42,
+          0.04
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.22,
+          0.7,
+          0.22
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "crystal-a",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 2.5,
+          "debrisMaterial": "gold-crystal"
+        }
+      },
+      "material": "gold-crystal",
+      "materialLayers": [
+        "gold-crystal"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "crystal-facet",
+          "kind": "bevel",
+          "description": "Hard facet planes on the gold spike.",
+          "placement": "lateral faces",
+          "size": 0.04,
+          "orientation": "object-space",
+          "geometryEffect": true,
+          "materialEffect": false,
+          "confidence": 0.82
+        },
+        {
+          "id": "spike-root",
+          "kind": "seam",
+          "description": "Spike embedded in the host.",
+          "placement": "base",
+          "size": 0.03,
+          "orientation": "object-space",
+          "geometryEffect": false,
+          "materialEffect": false,
+          "confidence": 0.8
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(255, 213, 79, 1.0)",
+        "secondaryAlbedo": "rgba(232, 176, 32, 1.0)",
+        "materialClass": "stone",
+        "materialClassConfidence": 0.85
+      }
+    },
+    {
+      "id": "crystal-b",
+      "name": "Hero crystal B",
+      "level": "meso",
+      "role": "crystal",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "cone",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Hero crystal B is a discrete comic-style solid assembled from a cone primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "crystal-cluster",
+      "attachment": {
+        "parentSocket": "spike-b",
+        "localStart": [
+          0.1,
+          0.1,
+          -0.06
+        ],
+        "localEnd": [
+          0.22,
+          0.58,
+          -0.16
+        ],
+        "contactType": "embed",
+        "baseRadius": 0.08,
+        "endRadius": 0.01,
+        "embedDepth": 0.04,
+        "gapTolerance": 0.012,
+        "evidenceRefs": [
+          "full-object"
+        ]
+      },
+      "dimensions": {
+        "width": 0.16,
+        "height": 0.52,
+        "depth": 0.16,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.12,
+          0.36,
+          -0.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.16,
+          0.52,
+          0.16
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "crystal-b",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 2.5,
+          "debrisMaterial": "gold-crystal"
+        }
+      },
+      "material": "gold-crystal",
+      "materialLayers": [
+        "gold-crystal"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(255, 213, 79, 1.0)",
+        "secondaryAlbedo": "rgba(232, 176, 32, 1.0)",
+        "materialClass": "stone",
+        "materialClassConfidence": 0.82
+      }
+    },
+    {
+      "id": "crystal-c",
+      "name": "Hero crystal C",
+      "level": "meso",
+      "role": "crystal",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "cone",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Hero crystal C is a discrete comic-style solid assembled from a cone primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "crystal-cluster",
+      "attachment": {
+        "parentSocket": "spike-c",
+        "localStart": [
+          0.02,
+          0.12,
+          0.14
+        ],
+        "localEnd": [
+          0.06,
+          0.48,
+          0.28
+        ],
+        "contactType": "embed",
+        "baseRadius": 0.07,
+        "endRadius": 0.01,
+        "embedDepth": 0.04,
+        "gapTolerance": 0.012,
+        "evidenceRefs": [
+          "full-object"
+        ]
+      },
+      "dimensions": {
+        "width": 0.14,
+        "height": 0.4,
+        "depth": 0.14,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.04,
+          0.3,
+          0.18
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.14,
+          0.4,
+          0.14
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "crystal-c",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 2.5,
+          "debrisMaterial": "gold-crystal"
+        }
+      },
+      "material": "gold-crystal",
+      "materialLayers": [
+        "gold-crystal"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(255, 213, 79, 1.0)",
+        "secondaryAlbedo": "rgba(232, 176, 32, 1.0)",
+        "materialClass": "stone",
+        "materialClassConfidence": 0.8
+      }
+    },
+    {
+      "id": "geode-pocket",
+      "name": "Geode pocket",
+      "level": "meso",
+      "role": "bulge",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "sphere",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Geode pocket is a discrete comic-style solid assembled from a sphere primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "host-rock",
+      "attachment": null,
+      "dimensions": {
+        "width": 0.28,
+        "height": 0.18,
+        "depth": 0.22,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.18,
+          -0.04,
+          0.16
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.28,
+          0.18,
+          0.22
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "sphere",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "sphere proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "geode-pocket",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "host-stone"
+        }
+      },
+      "material": "host-stone",
+      "materialLayers": [
+        "host-stone"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(253, 233, 79, 1.0)",
+        "secondaryAlbedo": "rgba(232, 196, 48, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.86
+      }
+    }
+  ],
+  "materials": [
+    {
+      "id": "host-stone",
+      "name": "Magenta host rock",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "qualityTier": "hero",
+      "baseColor": "#BF66CF",
+      "color": "#BF66CF",
+      "albedo": {
+        "dominant": "#BF66CF",
+        "secondary": [
+          "#7C3AA2",
+          "#E2A4F0"
+        ],
+        "samplingNotes": "Sampled from the GemCore library-capsule illustration; lighting removed by choosing mid-tone cel fills, not highlight pixels."
+      },
+      "colorVariation": {
+        "palette": [
+          "#BF66CF",
+          "#7C3AA2",
+          "#E2A4F0"
+        ],
+        "pattern": "hard-region",
+        "amplitude": 0.08,
+        "regionalMasks": [
+          "seam-darken"
+        ]
+      },
+      "roughness": {
+        "base": 0.62,
+        "variation": 0.06,
+        "map": "independent-cel-fill",
+        "localResponse": "slightly lower roughness on highlight facets"
+      },
+      "metalness": {
+        "base": 0.02,
+        "variation": 0.0
+      },
+      "clearcoat": 0.0,
+      "clearcoatRoughness": 0.2,
+      "emissive": "#000000",
+      "emissiveIntensity": 0.0,
+      "transmission": 0.0,
+      "thickness": 0.0,
+      "ior": 1.5,
+      "ambientOcclusion": {
+        "cavityStrength": 0.2,
+        "contactShadowBias": 0.25,
+        "notes": "Darken inset ports, crystal roots, and hull/drill collar."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [
+        {
+          "id": "root-shadow",
+          "region": "spike roots",
+          "color": "#7C3AA2",
+          "roughness": 0.7
+        }
+      ],
+      "textureless": {
+        "declared": true,
+        "evidence": [
+          "library-capsule-2x.jpg and hero-capsule.jpg: cel-shaded illustration with flat colour regions and hard black outlines",
+          "no grain, print, pore, or photographic microstructure is resolvable on the hull, drill, crystals, or craft"
+        ]
+      },
+      "shaderNotes": [
+        "Cel-shaded reconstruction: MeshToonMaterial or MeshPhysicalMaterial with a hard outline hull.",
+        "Do not invent photographic grain. Colour regions are flat with black contour."
+      ],
+      "notes": "Magenta host rock"
+    },
+    {
+      "id": "gold-crystal",
+      "name": "Golden crystal",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "qualityTier": "hero",
+      "baseColor": "#FFD54F",
+      "color": "#FFD54F",
+      "albedo": {
+        "dominant": "#FFD54F",
+        "secondary": [
+          "#E8B020",
+          "#FFF4B0"
+        ],
+        "samplingNotes": "Sampled from the GemCore library-capsule illustration; lighting removed by choosing mid-tone cel fills, not highlight pixels."
+      },
+      "colorVariation": {
+        "palette": [
+          "#FFD54F",
+          "#E8B020",
+          "#FFF4B0"
+        ],
+        "pattern": "hard-region",
+        "amplitude": 0.08,
+        "regionalMasks": [
+          "seam-darken"
+        ]
+      },
+      "roughness": {
+        "base": 0.18,
+        "variation": 0.06,
+        "map": "independent-cel-fill",
+        "localResponse": "slightly lower roughness on highlight facets"
+      },
+      "metalness": {
+        "base": 0.08,
+        "variation": 0.0
+      },
+      "clearcoat": 0.0,
+      "clearcoatRoughness": 0.2,
+      "emissive": "#FFD54F",
+      "emissiveIntensity": 0.35,
+      "transmission": 0.0,
+      "thickness": 0.0,
+      "ior": 1.5,
+      "ambientOcclusion": {
+        "cavityStrength": 0.2,
+        "contactShadowBias": 0.25,
+        "notes": "Darken inset ports, crystal roots, and hull/drill collar."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [
+        {
+          "id": "facet-spec",
+          "region": "leading facets",
+          "roughness": 0.06,
+          "color": "#FFF4B0"
+        },
+        {
+          "id": "crystal-glow",
+          "region": "core",
+          "emissive": "#FFE27A"
+        }
+      ],
+      "textureless": {
+        "declared": true,
+        "evidence": [
+          "library-capsule-2x.jpg and hero-capsule.jpg: cel-shaded illustration with flat colour regions and hard black outlines",
+          "no grain, print, pore, or photographic microstructure is resolvable on the hull, drill, crystals, or craft"
+        ]
+      },
+      "shaderNotes": [
+        "Cel-shaded reconstruction: MeshToonMaterial or MeshPhysicalMaterial with a hard outline hull.",
+        "Do not invent photographic grain. Colour regions are flat with black contour."
+      ],
+      "notes": "Golden crystal"
+    }
+  ],
+  "repetitionSystems": [
+    {
+      "id": "shard-spray",
+      "name": "Small crystal shards",
+      "level": "micro",
+      "parent": "host-rock",
+      "primitive": "cone",
+      "material": "gold-crystal",
+      "count": 8,
+      "instanceScale": [
+        0.06,
+        0.16,
+        0.06
+      ],
+      "placement": {
+        "mode": "radial",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 0.7,
+        "startAngleDeg": 15
+      },
+      "buildsGeometry": true,
+      "realization": "instanced-geometry"
+    }
+  ],
+  "buildPasses": [
+    {
+      "id": "blockout",
+      "goal": "Match macro silhouette and proportions.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Silhouette reads correctly without materials.",
+        "Quality contract has named all required macro feature groups before code generation.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "structural-pass",
+      "goal": "Build the component hierarchy implied by the pre-spec complexity assessment.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro, meso, and repeated structures meet qualityContract.minimumSpecDepth.",
+        "Parent-child relations, joints, seams, sockets, and contact points are explicit.",
+        "Every attached child appendage/connector has parentSocket, localStart/localEnd, contactType, embedDepth or overlap, and gapTolerance.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "form-refinement",
+      "goal": "Refine shape, deformation, bevels, tapers, curves, asymmetry, and visible local geometry.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+        "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "material-pass",
+      "goal": "Match material color, roughness, bump, and local variation.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Reference-derived albedo palette records dominant, secondary, and accent colors per visible material.",
+        "Each important material defines roughness variation and at least one normal/bump/displacement response.",
+        "Local material overrides, dirt/wear/stains/moss/chips/scratches or equivalent masks are tied to evidenceRefs.",
+        "Thin, transparent, reflective, wet, or fibrous materials document alpha/transmission/clearcoat/metalness/fiber response when relevant.",
+        "Generated preview uses procedural albedo/roughness/bump texture or vertex color variation instead of one flat color.",
+        "Generated preview uses independent PBR maps at 1024px or higher for the quality-first tier.",
+        "If source pixels are available, referencePbr extraction passed at confidence >= 0.7 or the pass is stopped/requesting better references.",
+        "Macro, meso, and micro surface frequency bands are visible at the intended review distance without obvious tiling.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "surface-pass",
+      "goal": "Add procedural surface locality such as normal/bump/displacement, AO, dirt, stains, chips, grain, moss, scratches, and wear.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Every required material feature group has local overrides or surfaceDetail tied to evidenceRefs.",
+        "A grazing-angle close-up proves that normal/height detail breaks highlights naturally and does not read as smooth plastic.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "lighting-pass",
+      "goal": "Make material and form readable under neutral turntable lighting plus optional reference lighting.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "lightingFromPhoto identifies key light direction/color/intensity, fill light, rim or environment light, and ambient color.",
+        "Exposure, tone mapping, background color/gradient, shadow softness, and contact shadow behavior are specified.",
+        "Lighting does not hide geometry/material gaps and screenshots can be compared fairly to the reference.",
+        "Neutral, grazing, and reference-matched lighting checks distinguish material errors from lighting errors.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "interaction-pass",
+      "goal": "Make the model ready for future animation, transformation, physics, or destruction.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro and movable meso components have stable pivot nodes.",
+        "Sockets, collider proxies, and destruction metadata are present for future runtime actions.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "optimization-pass",
+      "goal": "Protect runtime performance after visual fidelity is accepted.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Triangle count, draw calls, instancing, LOD strategy, and FPS target are documented or verified.",
+        "Repeated detail is instanced or simplified where possible without breaking silhouette/material believability."
+      ]
+    }
+  ],
+  "visualEvidence": [],
+  "reviewHistory": [],
+  "lodPlan": [
+    {
+      "tier": "near",
+      "distance": 0,
+      "strategy": "full component tree and material layers"
+    },
+    {
+      "tier": "far",
+      "distance": 30,
+      "strategy": "merge static components and reduce local feature geometry"
+    }
+  ],
+  "performanceBudget": {
+    "qualityPriority": "reference-fidelity",
+    "targetTriangles": 250000,
+    "maxDrawCalls": 160,
+    "textureSize": 2048,
+    "fpsTarget": 30,
+    "optimizationPolicy": "Reach accepted visual fidelity first, then optimize without removing reference-critical geometry or surface layers."
+  },
+  "lightingFromPhoto": [
+    {
+      "role": "key",
+      "directionHint": [
+        -0.3,
+        0.8,
+        0.4
+      ],
+      "color": "#fff1d0",
+      "intensity": 1.6
+    },
+    {
+      "role": "fill",
+      "directionHint": [
+        0.5,
+        0.2,
+        0.3
+      ],
+      "color": "#7ac4c8",
+      "intensity": 0.4
+    },
+    {
+      "role": "rim",
+      "directionHint": [
+        0.0,
+        0.1,
+        -0.7
+      ],
+      "color": "#e8b4ff",
+      "intensity": 0.5
+    },
+    {
+      "role": "ambient",
+      "color": "#3d7f8c",
+      "intensity": 0.5,
+      "notes": "ACES filmic tone mapping, exposure 1.0, contact shadow under the host rock."
+    }
+  ],
+  "proceduralStrategy": [
+    "Block out the illustrated silhouette with rounded-box / cone / cluster primitives.",
+    "Keep a named pivot per macro and meso part so the model is explodable and clickable.",
+    "Rebuild identity with inverted-hull outlines and flat cel fills rather than projected photographs.",
+    "Spin the drill and pulse crystal emissive as action anchors without baking animation into geometry."
+  ],
+  "animationAnchors": [
+    "root pivot node supports whole-object translation, rotation, scale, and visibility changes",
+    "component pivot groups support later local transforms without rebuilding geometry"
+  ],
+  "destructionAnchors": [
+    "actionProfile.destruction.fractureGroup marks detachable or breakable component sets",
+    "component seams and sockets define plausible break points instead of random explosions"
+  ],
+  "risks": [
+    "Cluster is cropped from a scene that also contains the drill; isolation is approximate.",
+    "Exact spike count is illustration-specific and is reconstructed as a representative cluster."
+  ],
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "GemCore Crystal Cluster",
+    "index": {
+      "status": "hit",
+      "reason": "current",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": [
+      {
+        "record_id": "core.topology-intent",
+        "file_path": "grimoire/glossary/3d_vocabulary.md",
+        "heading": "Geometry And Topology",
+        "key_path": null,
+        "score": 5.143858634031,
+        "snippets": [
+          "Topology intent classifies a surface as hard-surface blockout, subdivision-ready, low-poly prop, organic deformed mesh, or alpha-card cluster."
+        ],
+        "source_refs": [
+          {
+            "path": "grimoire/glossary/3d_vocabulary.md",
+            "heading": "Geometry And Topology",
+            "key_path": null
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "grimoire/glossary/3d_vocabulary.md"
+          },
+          {
+            "kind": "notebooklm-research",
+            "ref": "notebooklm:4b03c2f9-8393-411f-b5b4-039ab9532843",
+            "note": "Validated generic schema vocabulary; numeric claims remain backed by local source_refs."
+          }
+        ]
+      }
+    ]
+  }
+}

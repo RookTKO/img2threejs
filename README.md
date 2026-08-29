@@ -76,6 +76,8 @@ pass rather than a release number. Rows are ordered newest first by the commit t
 
 The gallery source lives in [img2threejs/img2threejs-showcase](https://github.com/img2threejs/img2threejs-showcase). If this project is useful, a star on this repo helps others find it.
 
+This checkout also has a **local** example under [`reconstructions/gemcore/`](reconstructions/gemcore/README.md): procedural rebuilds of GemCore's public Steam stills. That folder is not a live img2threejs.io demo.
+
 ---
 
 ## What it does

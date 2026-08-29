@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>GemCore Three.js reconstructions</title>
+    <style>
+      html, body { margin: 0; background: #102226; color: #e8fff8; font-family: ui-sans-serif, sans-serif; overflow: hidden; }
+      canvas { display: block; width: 960px; height: 960px; }
+      nav { position: fixed; left: 12px; top: 12px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 2; }
+      a { color: #102226; background: #fde94f; padding: 4px 8px; text-decoration: none; font-weight: 700; border-radius: 4px; }
+      html.capture nav { display: none; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="?model=drill">Drill</a>
+      <a href="?model=crystals">Crystals</a>
+      <a href="?model=craft">Miner craft</a>
+    </nav>
+    <canvas width="960" height="960"></canvas>
+    <script type="module" src="./dist/app.js"></script>
+  </body>
+</html>

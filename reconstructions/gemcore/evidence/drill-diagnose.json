@@ -1,0 +1,75 @@
+{
+  "passed": false,
+  "checks": {
+    "silhouetteIoU": 0.7854,
+    "aspectRatioDelta": 0.0,
+    "scaleDelta": 0.0,
+    "bilateralSymmetryError": 0.1025,
+    "colorDelta": {
+      "checked": 12,
+      "maxDeltaE": 44.46,
+      "perComponent": [
+        {
+          "componentId": null,
+          "deltaE": 26.83
+        },
+        {
+          "componentId": null,
+          "deltaE": 28.41
+        },
+        {
+          "componentId": null,
+          "deltaE": 3.65
+        },
+        {
+          "componentId": null,
+          "deltaE": 4.05
+        },
+        {
+          "componentId": null,
+          "deltaE": 29.79
+        },
+        {
+          "componentId": null,
+          "deltaE": 44.46
+        },
+        {
+          "componentId": null,
+          "deltaE": 6.34
+        },
+        {
+          "componentId": null,
+          "deltaE": 10.43
+        },
+        {
+          "componentId": null,
+          "deltaE": 26.83
+        },
+        {
+          "componentId": null,
+          "deltaE": 26.83
+        },
+        {
+          "componentId": null,
+          "deltaE": 26.83
+        },
+        {
+          "componentId": null,
+          "deltaE": 26.83
+        }
+      ],
+      "gated": true
+    }
+  },
+  "failures": [
+    "silhouette IoU 0.785 is below threshold 0.85",
+    "max per-part color delta-E 44.46 exceeds threshold 20.0"
+  ],
+  "maskWarnings": [
+    "reference: image is not clearly isolated from background; using most pixels as material evidence",
+    "render: image is not clearly isolated from background; using most pixels as material evidence",
+    "render: 18.9% of foreground cells lie outside the largest connected blob and were excluded from the bounding box; if the subject really has separated parts in this projection, they are not being measured"
+  ],
+  "renderHash": "f0e6e4eec54ef4fb",
+  "passId": "material-pass"
+}

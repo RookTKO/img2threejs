@@ -1,0 +1,330 @@
+{
+  "targetName": "GemCore Crystal Cluster",
+  "sourceImage": "reconstructions/gemcore/references/library-capsule-2x.jpg",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "crystalline ore cluster",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "organic",
+        "sculptural",
+        "hard-surface"
+      ],
+      "structureKind": [
+        "compound object",
+        "repeated modules"
+      ],
+      "motionPotential": [
+        "static prop",
+        "destructible",
+        "effect-emitter"
+      ],
+      "materialFamilies": [
+        "stone",
+        "mixed"
+      ],
+      "notes": "Purple jagged host rock with golden-yellow crystal spikes from the GemCore library capsule."
+    },
+    "complexity": {
+      "tier": "moderate",
+      "scores": {
+        "silhouetteComplexity": 2,
+        "componentCount": 2,
+        "hierarchyDepth": 1,
+        "repetitionDensity": 2,
+        "materialLayerCount": 2,
+        "localDetailDensity": 2,
+        "occlusionRisk": 1,
+        "actionReadinessNeed": 1
+      },
+      "estimatedCounts": {
+        "macroComponents": 2,
+        "mesoComponents": 3,
+        "microFeatureGroups": 2,
+        "materialLayers": 2,
+        "repetitionSystems": 0,
+        "reviewViewpoints": 3
+      },
+      "reasoning": [
+        "A host rock plus a family of repeated crystal spikes is a moderate compound object with one repetition system.",
+        "Spike directions are only known from the illustrated front; backsides are inferred as similar facets."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "moderate",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": false,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "A host rock plus a family of repeated crystal spikes is a moderate compound object with one repetition system."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "component-zones",
+      "targetMinDetails": 6,
+      "note": "Every identity-defining mark maps to a localFeature or material localOverride.",
+      "details": [
+        {
+          "id": "c-rock-jag",
+          "kind": "ridge",
+          "region": {
+            "x": 0.05,
+            "y": 0.68,
+            "width": 0.5,
+            "height": 0.28
+          },
+          "affects": [
+            "silhouette"
+          ],
+          "scale": 0.12,
+          "evidenceRef": "host-rock",
+          "confidence": 0.84,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "rock-jag"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "c-facet",
+          "kind": "bevel",
+          "region": {
+            "x": 0.18,
+            "y": 0.62,
+            "width": 0.22,
+            "height": 0.2
+          },
+          "affects": [
+            "highlight"
+          ],
+          "scale": 0.04,
+          "evidenceRef": "gold-spikes",
+          "confidence": 0.82,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "crystal-facet"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "c-gloss",
+          "kind": "gloss",
+          "region": {
+            "x": 0.22,
+            "y": 0.6,
+            "width": 0.12,
+            "height": 0.1
+          },
+          "affects": [
+            "roughness"
+          ],
+          "scale": 0.03,
+          "evidenceRef": "gold-spikes",
+          "confidence": 0.78,
+          "mapsTo": {
+            "type": "localOverride",
+            "ref": "facet-spec"
+          },
+          "realization": "map-only"
+        },
+        {
+          "id": "c-root",
+          "kind": "seam",
+          "region": {
+            "x": 0.16,
+            "y": 0.74,
+            "width": 0.2,
+            "height": 0.08
+          },
+          "affects": [
+            "form"
+          ],
+          "scale": 0.03,
+          "evidenceRef": "host-rock",
+          "confidence": 0.8,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "spike-root"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "c-outline",
+          "kind": "contour",
+          "region": {
+            "x": 0.04,
+            "y": 0.62,
+            "width": 0.55,
+            "height": 0.34
+          },
+          "affects": [
+            "silhouette"
+          ],
+          "scale": 0.02,
+          "evidenceRef": "full-object",
+          "confidence": 0.9,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "toon-outline"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "c-emissive",
+          "kind": "emissive",
+          "region": {
+            "x": 0.2,
+            "y": 0.58,
+            "width": 0.16,
+            "height": 0.12
+          },
+          "affects": [
+            "emissive"
+          ],
+          "scale": 0.04,
+          "evidenceRef": "gold-spikes",
+          "confidence": 0.74,
+          "mapsTo": {
+            "type": "localOverride",
+            "ref": "crystal-glow"
+          },
+          "realization": "map-only"
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "reconstructions/gemcore/references/library-capsule-2x.jpg"
+  },
+  "qualityContract": {
+    "qualityBar": "moderate",
+    "definitionOfDone": [
+      "Purple host rock plus golden spikes read as the illustrated ore cluster.",
+      "Spikes are detachable fracture pieces; host remains a named pivot.",
+      "Cel outline and flat fills; no photographic projection."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 2,
+      "mesoComponents": 3,
+      "microFeatureGroups": 2,
+      "materialLayers": 2,
+      "repetitionSystems": 0,
+      "reviewViewpoints": 3
+    },
+    "featureGroups": [
+      {
+        "id": "purple-host",
+        "name": "Purple host rock mass",
+        "required": true,
+        "qualityCriteria": [
+          "Jagged low-poly mass, not a sphere.",
+          "Magenta/purple cel fill with black outline."
+        ],
+        "evidenceRefs": [
+          "host-rock"
+        ],
+        "failureModes": [
+          "smooth boulder",
+          "grey rock"
+        ]
+      },
+      {
+        "id": "gold-spikes",
+        "name": "Golden crystal spikes",
+        "required": true,
+        "qualityCriteria": [
+          "Elongated faceted spikes grow out of the host.",
+          "Yellow albedo distinct from hull yellow."
+        ],
+        "evidenceRefs": [
+          "gold-spikes"
+        ],
+        "failureModes": [
+          "identical cones in a grid",
+          "textured photo cards"
+        ]
+      },
+      {
+        "id": "cluster-density",
+        "name": "Irregular cluster density",
+        "required": true,
+        "qualityCriteria": [
+          "Spike directions vary.",
+          "Smaller shards instance around the three hero spikes."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "one crystal",
+          "perfect radial symmetry"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ],
+    "mustNotDo": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ]
+  }
+}

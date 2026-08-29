@@ -103,6 +103,20 @@ export function outlineMesh(source: THREE.Mesh, inflate = 1.055, color = 0x11111
   return mesh;
 }
 
+export function addMesh(
+  parent: THREE.Object3D,
+  mesh: THREE.Mesh,
+  runtime: ModelRuntime,
+  id: string,
+): THREE.Mesh {
+  mesh.name = id;
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  runtime.meshes[id] = mesh;
+  return mesh;
+}
+
 export function addOutlined(
   parent: THREE.Object3D,
   mesh: THREE.Mesh,
@@ -110,12 +124,8 @@ export function addOutlined(
   id: string,
   inflate = 1.055,
 ): THREE.Mesh {
-  mesh.name = id;
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  parent.add(mesh);
+  addMesh(parent, mesh, runtime, id);
   parent.add(outlineMesh(mesh, inflate));
-  runtime.meshes[id] = mesh;
   return mesh;
 }
 

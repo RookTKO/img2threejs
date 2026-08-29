@@ -1,0 +1,50 @@
+{
+  "passed": false,
+  "checks": {
+    "silhouetteIoU": 0.7067,
+    "aspectRatioDelta": 0.0,
+    "scaleDelta": 0.0,
+    "bilateralSymmetryError": 0.0666,
+    "colorDelta": {
+      "checked": 6,
+      "maxDeltaE": 28.26,
+      "perComponent": [
+        {
+          "componentId": null,
+          "deltaE": 12.87
+        },
+        {
+          "componentId": null,
+          "deltaE": 28.26
+        },
+        {
+          "componentId": null,
+          "deltaE": 19.38
+        },
+        {
+          "componentId": null,
+          "deltaE": 19.38
+        },
+        {
+          "componentId": null,
+          "deltaE": 19.38
+        },
+        {
+          "componentId": null,
+          "deltaE": 28.26
+        }
+      ],
+      "gated": true
+    }
+  },
+  "failures": [
+    "silhouette IoU 0.707 is below threshold 0.85",
+    "max per-part color delta-E 28.26 exceeds threshold 20.0"
+  ],
+  "maskWarnings": [
+    "reference: 2.5% of foreground cells lie outside the largest connected blob and were excluded from the bounding box; if the subject really has separated parts in this projection, they are not being measured",
+    "render: image is not clearly isolated from background; using most pixels as material evidence"
+  ],
+  "renderHash": "18287c3b83a5f6d3",
+  "passId": "material-pass"
+}

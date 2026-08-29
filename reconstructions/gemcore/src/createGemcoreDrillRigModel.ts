@@ -1,9 +1,9 @@
 import * as THREE from "three";
 import {
+  addMesh,
   addOutlined,
   emptyRuntime,
   paintHelix,
-  physical,
   pivot,
   roundedBoxGeometry,
   socket,
@@ -49,31 +49,22 @@ export function createGemCoreDrillRigModel(_options: ProceduralModelOptions = {}
   vent.position.set(0.46, 0.04, 0.06);
   addOutlined(hullPivot, vent, runtime, "intake-vent", 1.08);
 
-  const dash = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.14), toon("#d9b42a"));
-  dash.position.set(0, 0.22, 0.16);
+  const dash = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 0.1), toon("#d9b42a"));
+  dash.position.set(0, 0.14, 0.18);
   addOutlined(hullPivot, dash, runtime, "cockpit-dash", 1.06);
 
   const canopyPivot = pivot("canopy", runtime, hullPivot);
-  canopyPivot.position.set(0, 0.38, 0.08);
+  canopyPivot.position.set(0, 0.46, 0.12);
   const canopy = new THREE.Mesh(
-    new THREE.SphereGeometry(0.4, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.58),
-    physical("#eef6f4", {
-      roughness: 0.06,
-      metalness: 0,
-      transmission: 0.28,
-      thickness: 0.14,
-      transparent: true,
-      opacity: 0.88,
-      ior: 1.4,
-    }),
+    new THREE.SphereGeometry(0.36, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.72),
+    toon("#cfe8ee", { transparent: true, opacity: 0.35, depthWrite: false }),
   );
-  canopy.scale.set(1.02, 0.62, 1.08);
-  canopy.rotation.x = THREE.MathUtils.degToRad(12);
-  addOutlined(canopyPivot, canopy, runtime, "canopy", 1.02);
+  canopy.scale.set(1.08, 0.78, 1.15);
+  addMesh(canopyPivot, canopy, runtime, "canopy");
 
-  const frame = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.03, 10, 28), toon("#1a1a1e"));
-  frame.rotation.x = Math.PI / 2.15;
-  frame.position.set(0, -0.06, 0.05);
+  const frame = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.018, 8, 28), toon("#2a2a30"));
+  frame.rotation.x = Math.PI / 2;
+  frame.position.set(0, -0.08, 0.02);
   addOutlined(canopyPivot, frame, runtime, "canopy-frame", 1.08);
 
   const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.2, 8), toon("#1a1a1e"));
@@ -85,20 +76,20 @@ export function createGemCoreDrillRigModel(_options: ProceduralModelOptions = {}
   addOutlined(hullPivot, bulb, runtime, "antenna-bulb", 1.12);
 
   const pilotPivot = pivot("pilot", runtime, canopyPivot);
-  const pilot = new THREE.Mesh(new THREE.SphereGeometry(0.125, 24, 16), toon("#fafafc"));
-  pilot.position.set(0, 0.0, 0.06);
-  addOutlined(pilotPivot, pilot, runtime, "pilot", 1.06);
+  const pilot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 16), toon("#fafafc"));
+  pilot.position.set(0, 0.04, 0.08);
+  addOutlined(pilotPivot, pilot, runtime, "pilot", 1.04);
   const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111111 });
-  const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 8), eyeMat);
+  const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), eyeMat);
   const eyeR = eyeL.clone();
-  eyeL.position.set(-0.038, 0.035, 0.155);
-  eyeR.position.set(0.038, 0.035, 0.155);
+  eyeL.position.set(-0.05, 0.06, 0.2);
+  eyeR.position.set(0.05, 0.06, 0.2);
   pilotPivot.add(eyeL, eyeR);
   const cheekMat = new THREE.MeshBasicMaterial({ color: 0xf49ab0 });
-  const cheekL = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), cheekMat);
+  const cheekL = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), cheekMat);
   const cheekR = cheekL.clone();
-  cheekL.position.set(-0.065, -0.01, 0.125);
-  cheekR.position.set(0.065, -0.01, 0.125);
+  cheekL.position.set(-0.09, -0.01, 0.16);
+  cheekR.position.set(0.09, -0.01, 0.16);
   cheekL.scale.set(1, 0.7, 0.55);
   cheekR.scale.set(1, 0.7, 0.55);
   pilotPivot.add(cheekL, cheekR);
@@ -111,7 +102,10 @@ export function createGemCoreDrillRigModel(_options: ProceduralModelOptions = {}
   drillPivot.position.set(0, -0.56, 0.04);
   const drillGeo = new THREE.ConeGeometry(0.24, 1.05, 28, 12);
   paintHelix(drillGeo);
-  const drill = new THREE.Mesh(drillGeo, toon("#141416", { vertexColors: true }));
+  const drill = new THREE.Mesh(
+    drillGeo,
+    new THREE.MeshBasicMaterial({ vertexColors: true }),
+  );
   drill.position.y = -0.52;
   drill.rotation.x = Math.PI;
   addOutlined(drillPivot, drill, runtime, "drill-bit", 1.035);

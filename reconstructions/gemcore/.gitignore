@@ -1,2 +1,4 @@
 node_modules/
 preview/vendor/
+preview/dist/
+evidence/.chrome-user/

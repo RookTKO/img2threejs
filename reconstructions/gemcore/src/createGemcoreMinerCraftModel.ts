@@ -42,7 +42,10 @@ export function createGemCoreMinerCraftModel(_options: ProceduralModelOptions = 
   drillPivot.position.set(0, 0, 0.54);
   const drillGeo = new THREE.ConeGeometry(0.125, 0.48, 18, 8);
   paintHelix(drillGeo, new THREE.Color("#2a2a30"), new THREE.Color("#c8c8d0"), 1.9);
-  const drill = new THREE.Mesh(drillGeo, toon("#2a2a30", { vertexColors: true }));
+  const drill = new THREE.Mesh(
+    drillGeo,
+    new THREE.MeshBasicMaterial({ vertexColors: true }),
+  );
   drill.rotation.x = Math.PI / 2;
   drill.position.z = 0.26;
   addOutlined(drillPivot, drill, runtime, "craft-drill", 1.05);

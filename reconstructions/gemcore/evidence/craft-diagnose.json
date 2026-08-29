@@ -1,0 +1,48 @@
+{
+  "passed": false,
+  "checks": {
+    "silhouetteIoU": 0.8726,
+    "aspectRatioDelta": 0.0,
+    "scaleDelta": 0.0,
+    "bilateralSymmetryError": 0.0,
+    "colorDelta": {
+      "checked": 6,
+      "maxDeltaE": 86.1,
+      "perComponent": [
+        {
+          "componentId": null,
+          "deltaE": 16.8
+        },
+        {
+          "componentId": null,
+          "deltaE": 8.84
+        },
+        {
+          "componentId": null,
+          "deltaE": 14.7
+        },
+        {
+          "componentId": null,
+          "deltaE": 85.41
+        },
+        {
+          "componentId": null,
+          "deltaE": 86.1
+        },
+        {
+          "componentId": null,
+          "deltaE": 86.1
+        }
+      ],
+      "gated": true
+    }
+  },
+  "failures": [
+    "max per-part color delta-E 86.1 exceeds threshold 20.0"
+  ],
+  "maskWarnings": [
+    "render: image is not clearly isolated from background; using most pixels as material evidence"
+  ],
+  "renderHash": "2b2f5e1a3a9280e6",
+  "passId": "material-pass"
+}

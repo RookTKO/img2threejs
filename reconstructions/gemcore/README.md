@@ -76,3 +76,7 @@ python3 reconstructions/gemcore/tools/isolate_chroma.py \
 If isolated high-fidelity renders from the GemCore art repo become available,
 re-run intake on those stills and replace the Steam crops. Do not claim
 pixel-matched reconstruction of a scene-scale poster.
+
+Screenshot capture, side-by-side sheets, and `diagnose_render.py` numbers are
+in `evidence/VISUAL_REVIEW.md`. Divine Eye does **not** pass the 0.85
+silhouette bar against these busy stills; the review action is `request-input`.

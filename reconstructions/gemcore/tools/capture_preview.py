@@ -80,7 +80,7 @@ def main() -> int:
     )
     try:
         wait_http(f"http://127.0.0.1:{PORT}/preview/index.html")
-        scratch = ROOT / "evidence" / ".chrome-user"
+        scratch = Path("/tmp/gemcore-chrome-user")
         if scratch.exists():
             shutil.rmtree(scratch, ignore_errors=True)
         for model in MODELS:

@@ -5,6 +5,16 @@ All notable changes to **img2threejs** are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Add `reconstructions/gemcore/`: code-only Three.js rebuilds of GemCore's public
+  Steam/site stills (yellow drill rig, gold-on-purple crystal mound, cyan miner
+  craft), with strict-quality sculpt specs and a local preview. These are
+  stylized/conditional reconstructions from busy marketing frames, not a live
+  img2threejs.io gallery entry, and they do not use a private art repo.
+
 ## [1.5.1] — 2026-08-22
 
 ### Added

@@ -1,0 +1,325 @@
+{
+  "targetName": "GemCore Miner Craft",
+  "sourceImage": "reconstructions/gemcore/references/gameplay-cyan-craft.jpg",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "top-down mining drill craft",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "hard-surface",
+        "mechanical"
+      ],
+      "structureKind": [
+        "compound object"
+      ],
+      "motionPotential": [
+        "whole-object transform",
+        "articulated",
+        "effect-emitter"
+      ],
+      "materialFamilies": [
+        "plastic",
+        "metal"
+      ],
+      "notes": "In-game pixel-art miner: compact cyan-grey box hull, conical drill, rear thruster flame. Stylized 3D translation of a 2D sprite, not a photogrammetric rebuild."
+    },
+    "complexity": {
+      "tier": "moderate",
+      "scores": {
+        "silhouetteComplexity": 1,
+        "componentCount": 2,
+        "hierarchyDepth": 1,
+        "repetitionDensity": 1,
+        "materialLayerCount": 2,
+        "localDetailDensity": 1,
+        "occlusionRisk": 1,
+        "actionReadinessNeed": 2
+      },
+      "estimatedCounts": {
+        "macroComponents": 2,
+        "mesoComponents": 3,
+        "microFeatureGroups": 2,
+        "materialLayers": 2,
+        "repetitionSystems": 0,
+        "reviewViewpoints": 3
+      },
+      "reasoning": [
+        "A box hull plus cone drill plus thruster is a moderate game-prop with a shallow hierarchy.",
+        "Pixel-art source cannot support manufacturing-grade surface detail; the quality bar is stylized readable craft, not illustration fidelity of the marketing drill."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "moderate",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": false,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "A box hull plus cone drill plus thruster is a moderate game-prop with a shallow hierarchy."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "component-zones",
+      "targetMinDetails": 6,
+      "note": "Every identity-defining mark maps to a localFeature or material localOverride.",
+      "details": [
+        {
+          "id": "m-hull-round",
+          "kind": "bevel",
+          "region": {
+            "x": 0.42,
+            "y": 0.4,
+            "width": 0.16,
+            "height": 0.16
+          },
+          "affects": [
+            "silhouette"
+          ],
+          "scale": 0.04,
+          "evidenceRef": "craft-body",
+          "confidence": 0.7,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "hull-round"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "m-drill",
+          "kind": "groove",
+          "region": {
+            "x": 0.46,
+            "y": 0.52,
+            "width": 0.08,
+            "height": 0.12
+          },
+          "affects": [
+            "form"
+          ],
+          "scale": 0.05,
+          "evidenceRef": "craft-drill",
+          "confidence": 0.74,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "pixel-spiral"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "m-flame",
+          "kind": "emissive",
+          "region": {
+            "x": 0.46,
+            "y": 0.32,
+            "width": 0.08,
+            "height": 0.1
+          },
+          "affects": [
+            "emissive"
+          ],
+          "scale": 0.06,
+          "evidenceRef": "thruster",
+          "confidence": 0.8,
+          "mapsTo": {
+            "type": "localOverride",
+            "ref": "flame-core"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "m-outline",
+          "kind": "contour",
+          "region": {
+            "x": 0.4,
+            "y": 0.36,
+            "width": 0.2,
+            "height": 0.28
+          },
+          "affects": [
+            "silhouette"
+          ],
+          "scale": 0.02,
+          "evidenceRef": "craft-body",
+          "confidence": 0.78,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "pixel-outline"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "m-rivet",
+          "kind": "fastener",
+          "region": {
+            "x": 0.44,
+            "y": 0.44,
+            "width": 0.12,
+            "height": 0.08
+          },
+          "affects": [
+            "form"
+          ],
+          "scale": 0.02,
+          "evidenceRef": "craft-body",
+          "confidence": 0.6,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "hull-rivet"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "m-glow",
+          "kind": "gloss",
+          "region": {
+            "x": 0.43,
+            "y": 0.42,
+            "width": 0.12,
+            "height": 0.1
+          },
+          "affects": [
+            "roughness"
+          ],
+          "scale": 0.03,
+          "evidenceRef": "craft-body",
+          "confidence": 0.65,
+          "mapsTo": {
+            "type": "localOverride",
+            "ref": "hull-sheen"
+          },
+          "realization": "map-only"
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "reconstructions/gemcore/references/gameplay-cyan-craft.jpg"
+  },
+  "qualityContract": {
+    "qualityBar": "moderate",
+    "definitionOfDone": [
+      "Stylized 3D craft matches the in-game pixel silhouette: box hull, forward drill, rear flame.",
+      "Named pivots for hull, drill spin, and thruster.",
+      "This is a game-prop translation of low-resolution pixel art, not a marketing-illustration rebuild."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 2,
+      "mesoComponents": 3,
+      "microFeatureGroups": 2,
+      "materialLayers": 2,
+      "repetitionSystems": 0,
+      "reviewViewpoints": 3
+    },
+    "featureGroups": [
+      {
+        "id": "box-hull",
+        "name": "Compact box hull",
+        "required": true,
+        "qualityCriteria": [
+          "Rounded box mass readable from above.",
+          "Cyan/grey cel fill, not the marketing yellow."
+        ],
+        "evidenceRefs": [
+          "craft-body"
+        ],
+        "failureModes": [
+          "yellow marketing rig reused",
+          "sphere"
+        ]
+      },
+      {
+        "id": "forward-drill",
+        "name": "Forward conical drill",
+        "required": true,
+        "qualityCriteria": [
+          "Cone on the forward axis.",
+          "Dark spiral suggestion."
+        ],
+        "evidenceRefs": [
+          "craft-drill"
+        ],
+        "failureModes": [
+          "missing drill"
+        ]
+      },
+      {
+        "id": "rear-thrust",
+        "name": "Rear thruster flame",
+        "required": true,
+        "qualityCriteria": [
+          "Emissive orange/yellow cone opposite the drill."
+        ],
+        "evidenceRefs": [
+          "thruster"
+        ],
+        "failureModes": [
+          "no propulsion cue"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ],
+    "mustNotDo": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ]
+  }
+}

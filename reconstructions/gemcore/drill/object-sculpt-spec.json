@@ -1,0 +1,3346 @@
+{
+  "targetName": "GemCore Drill Rig",
+  "targetId": "gemcore-drill-rig",
+  "schemaVersion": "2.1",
+  "terminologyProfile": {
+    "domain": "real-time procedural Three.js asset",
+    "geometryTerms": [
+      "silhouette",
+      "topology",
+      "primitive",
+      "bevel",
+      "chamfer",
+      "taper",
+      "bend",
+      "boolean cut",
+      "edge loop",
+      "surface normal",
+      "displacement"
+    ],
+    "materialTerms": [
+      "albedo",
+      "baseColor",
+      "roughness",
+      "metalness",
+      "normal map",
+      "bump map",
+      "ambient occlusion",
+      "cavity dirt",
+      "edge wear",
+      "clearcoat"
+    ],
+    "lightingTerms": [
+      "key light",
+      "fill light",
+      "rim light",
+      "HDRI/environment reflection",
+      "contact shadow"
+    ],
+    "descriptionRule": "Use measurable 3D graphics terms. Avoid vague words unless they are paired with concrete geometry/material/shader parameters."
+  },
+  "sourceImage": "reconstructions/gemcore/references/library-capsule-2x.jpg",
+  "referenceCamera": {
+    "solved": false,
+    "fovDegrees": 40.0,
+    "aspect": 1.0,
+    "orientation": {
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "roll": 0.0
+    },
+    "positionHint": [
+      0.0,
+      0.0,
+      3.0
+    ],
+    "note": "For likeness work, solve the reference camera (forge/stage1_intake/solve_camera_pose.py) so the review render aligns with the photo and the reference can be projected. Confirm by overlay review."
+  },
+  "suitability": "conditional",
+  "scores": {
+    "object_isolation": 2,
+    "silhouette_readability": 3,
+    "depth_inference": 2,
+    "primitive_decomposition": 3,
+    "material_procedurality": 2,
+    "occlusion_risk": 2,
+    "interaction_fit": 2
+  },
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "mining drill submersible",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "hard-surface",
+        "mechanical",
+        "sculptural"
+      ],
+      "structureKind": [
+        "compound object",
+        "articulated assembly"
+      ],
+      "motionPotential": [
+        "whole-object transform",
+        "articulated",
+        "effect-emitter"
+      ],
+      "materialFamilies": [
+        "plastic",
+        "metal",
+        "glass-like"
+      ],
+      "notes": "Hero vehicle from the GemCore Steam library capsule: yellow rounded hull, wraparound canopy, spiral drill, white blob pilot."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 2,
+        "componentCount": 3,
+        "hierarchyDepth": 2,
+        "repetitionDensity": 1,
+        "materialLayerCount": 2,
+        "localDetailDensity": 2,
+        "occlusionRisk": 2,
+        "actionReadinessNeed": 2
+      },
+      "estimatedCounts": {
+        "macroComponents": 3,
+        "mesoComponents": 8,
+        "microFeatureGroups": 5,
+        "materialLayers": 3,
+        "repetitionSystems": 1,
+        "reviewViewpoints": 4
+      },
+      "reasoning": [
+        "The illustration is a compound mechanical vehicle (hull + canopy + spiral cone) with repeated indicator pills and a distinct glass/paint/metal split, which is complex rather than a single primitive.",
+        "Hidden rear and underside are inferred from the comic construction, not photographed."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "The illustration is a compound mechanical vehicle (hull + canopy + spiral cone) with repeated indicator pills and a distinct glass/paint/metal split, which is complex rather than a single primitive."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "component-zones",
+      "targetMinDetails": 10,
+      "note": "Every identity-defining mark maps to a localFeature or material localOverride.",
+      "details": [
+        {
+          "id": "d-hull-bevel",
+          "kind": "bevel",
+          "region": {
+            "x": 0.28,
+            "y": 0.22,
+            "width": 0.42,
+            "height": 0.38
+          },
+          "affects": [
+            "silhouette",
+            "highlight"
+          ],
+          "scale": 0.05,
+          "evidenceRef": "hull-body",
+          "confidence": 0.88,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "hull-chamfer"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "d-panel-line",
+          "kind": "linework",
+          "region": {
+            "x": 0.36,
+            "y": 0.3,
+            "width": 0.18,
+            "height": 0.22
+          },
+          "affects": [
+            "albedo"
+          ],
+          "scale": 0.02,
+          "evidenceRef": "hatch-port",
+          "confidence": 0.8,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "hull-panel-line"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "d-spiral",
+          "kind": "groove",
+          "region": {
+            "x": 0.38,
+            "y": 0.52,
+            "width": 0.22,
+            "height": 0.28
+          },
+          "affects": [
+            "albedo",
+            "form"
+          ],
+          "scale": 0.08,
+          "evidenceRef": "drill-bit",
+          "confidence": 0.92,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "spiral-flute"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "d-drill-gloss",
+          "kind": "gloss",
+          "region": {
+            "x": 0.42,
+            "y": 0.58,
+            "width": 0.1,
+            "height": 0.18
+          },
+          "affects": [
+            "roughness"
+          ],
+          "scale": 0.04,
+          "evidenceRef": "drill-bit",
+          "confidence": 0.78,
+          "mapsTo": {
+            "type": "localOverride",
+            "ref": "drill-highlight-streak"
+          },
+          "realization": "map-only"
+        },
+        {
+          "id": "d-canopy-rim",
+          "kind": "contour",
+          "region": {
+            "x": 0.32,
+            "y": 0.18,
+            "width": 0.34,
+            "height": 0.16
+          },
+          "affects": [
+            "silhouette"
+          ],
+          "scale": 0.03,
+          "evidenceRef": "canopy-glass",
+          "confidence": 0.86,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "canopy-rim"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "d-port-groove",
+          "kind": "groove",
+          "region": {
+            "x": 0.4,
+            "y": 0.34,
+            "width": 0.12,
+            "height": 0.1
+          },
+          "affects": [
+            "form"
+          ],
+          "scale": 0.03,
+          "evidenceRef": "hatch-port",
+          "confidence": 0.8,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "port-inset"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "d-pills",
+          "kind": "emissive",
+          "region": {
+            "x": 0.24,
+            "y": 0.36,
+            "width": 0.1,
+            "height": 0.08
+          },
+          "affects": [
+            "emissive"
+          ],
+          "scale": 0.025,
+          "evidenceRef": "indicator-pills",
+          "confidence": 0.84,
+          "mapsTo": {
+            "type": "localOverride",
+            "ref": "indicator-glow"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "d-outline",
+          "kind": "contour",
+          "region": {
+            "x": 0.2,
+            "y": 0.15,
+            "width": 0.55,
+            "height": 0.7
+          },
+          "affects": [
+            "silhouette"
+          ],
+          "scale": 0.02,
+          "evidenceRef": "full-object",
+          "confidence": 0.95,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "toon-outline"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "d-cheeks",
+          "kind": "decal",
+          "region": {
+            "x": 0.44,
+            "y": 0.22,
+            "width": 0.08,
+            "height": 0.06
+          },
+          "affects": [
+            "albedo"
+          ],
+          "scale": 0.02,
+          "evidenceRef": "pilot",
+          "confidence": 0.8,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "pilot-cheeks"
+          },
+          "realization": "separate-geometry"
+        },
+        {
+          "id": "d-collar-seam",
+          "kind": "seam",
+          "region": {
+            "x": 0.38,
+            "y": 0.48,
+            "width": 0.22,
+            "height": 0.08
+          },
+          "affects": [
+            "form"
+          ],
+          "scale": 0.03,
+          "evidenceRef": "drill-collar",
+          "confidence": 0.82,
+          "mapsTo": {
+            "type": "localFeature",
+            "ref": "collar-seam"
+          },
+          "realization": "separate-geometry"
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "reconstructions/gemcore/references/library-capsule-2x.jpg"
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "From a three-quarter diving camera the yellow hull, wrap canopy, and spiral cone match the library-capsule silhouette.",
+      "Pilot blob with pink cheeks is readable through the glass.",
+      "Indicator pills emit, drill can spin about its axis, and every macro/meso part is a named pivot.",
+      "Cel outline and flat fills are used; photographic texture projection is not."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 3,
+      "mesoComponents": 8,
+      "microFeatureGroups": 5,
+      "materialLayers": 3,
+      "repetitionSystems": 1,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "yellow-hull-mass",
+        "name": "Yellow rounded hull mass",
+        "required": true,
+        "qualityCriteria": [
+          "Rounded rectangular hull reads as one chamfered volume, not a sharp cube.",
+          "Front hatch port stays inset and red-accented."
+        ],
+        "evidenceRefs": [
+          "hull-body"
+        ],
+        "failureModes": [
+          "generic crate",
+          "missing chamfer"
+        ]
+      },
+      {
+        "id": "spiral-drill",
+        "name": "Black-and-white spiral drill",
+        "required": true,
+        "qualityCriteria": [
+          "Cone tapers to a point.",
+          "Helical black/white bands wrap the cone rather than a flat stripe."
+        ],
+        "evidenceRefs": [
+          "drill-bit"
+        ],
+        "failureModes": [
+          "smooth grey cone",
+          "UV-mapped photograph of the illustration"
+        ]
+      },
+      {
+        "id": "canopy-pilot",
+        "name": "Wrap canopy and blob pilot",
+        "required": true,
+        "qualityCriteria": [
+          "Glassy wrap sits on top of the hull.",
+          "Pilot is a white sphere with two dot eyes and pink cheeks."
+        ],
+        "evidenceRefs": [
+          "canopy-glass",
+          "pilot"
+        ],
+        "failureModes": [
+          "empty cabin",
+          "humanoid figure"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ],
+    "mustNotDo": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "qualityTargets": {
+    "targetFidelity": 0.7,
+    "mustMatch": [
+      "From a three-quarter diving camera the yellow hull, wrap canopy, and spiral cone match the library-capsule silhouette.",
+      "Pilot blob with pink cheeks is readable through the glass.",
+      "Indicator pills emit, drill can spin about its axis, and every macro/meso part is a named pivot.",
+      "Cel outline and flat fills are used; photographic texture projection is not."
+    ],
+    "niceToHave": [
+      "micro scratches, stains, chips, and dirt masks",
+      "secondary lighting match"
+    ],
+    "fpsTarget": 60,
+    "reviewViewpoints": [
+      "front",
+      "three-quarter",
+      "right",
+      "rear"
+    ]
+  },
+  "selfCorrectLoop": {
+    "enabled": true,
+    "visualAcceptance": {
+      "reviewer": "ai-vision",
+      "threshold": 0.7,
+      "comparisonArtifactRequired": true,
+      "layerScoresRequired": true,
+      "codePixelDiffIsAcceptanceAuthority": false,
+      "scoringRule": "AI vision must inspect a side-by-side reference/render sheet and score the current pass from 0 to 1. Pixel-diff code may assist diagnostics but cannot approve a pass.",
+      "requiredLayerScores": [
+        "silhouetteProportion",
+        "componentStructure",
+        "formDetail",
+        "materialSurface",
+        "lightingCamera"
+      ],
+      "featureReviewPolicy": {
+        "enabled": true,
+        "reviewUnit": "semantic-subsystem",
+        "maxCriticalFeaturesPerPass": 5,
+        "maxImportantFeaturesPerPass": 3,
+        "criticalDefaultThreshold": 0.8,
+        "importantAverageThreshold": 0.65,
+        "adaptiveEscalation": true,
+        "singleImagePairOnly": true,
+        "selectionRule": "Choose only the most visually salient, identity-defining, user-prioritized, or high-risk semantic systems. Group repeated parts instead of reviewing every mesh. AI vision scores every selected feature from the same full reference/render pair."
+      }
+    },
+    "reviewAfterPasses": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "allowedActions": [
+      "continue",
+      "refine-spec",
+      "refine-code",
+      "request-input",
+      "stop"
+    ],
+    "specRefineTriggers": [
+      "missing component",
+      "wrong primitive family",
+      "wrong proportions",
+      "material layer under-specified",
+      "local feature not traceable to viewEvidence",
+      "reference ambiguity discovered during implementation"
+    ],
+    "codeRefineTriggers": [
+      "spec is adequate but generated geometry/material does not match",
+      "browser render differs from reference",
+      "performance budget exceeded",
+      "lighting hides geometry or material response"
+    ],
+    "stopCriteria": [
+      "target fidelity reached or user accepts current approximation",
+      "remaining gaps require new reference images or manual art"
+    ],
+    "screenshotPolicy": {
+      "requiredForPasses": [
+        "blockout",
+        "structural-pass",
+        "form-refinement",
+        "material-pass",
+        "surface-pass",
+        "lighting-pass",
+        "interaction-pass"
+      ],
+      "preferredCapture": "in-app-browser-screenshot",
+      "fallbackCapture": "user-supplied-screenshot-path",
+      "minimumEvidence": "Each visual pass needs a reference image, rendered screenshot, side-by-side comparison sheet, AI vision score, layer scores, and critique before choosing continue.",
+      "reviewPairRule": "Compare the same camera/viewpoint whenever possible; do not judge a front reference against a random render angle.",
+      "acceptanceAuthority": "AI vision review of the comparison sheet. Code-generated pixel similarity is not sufficient evidence."
+    }
+  },
+  "featureReviewTargets": [
+    {
+      "id": "hull-diving-silhouette",
+      "name": "Yellow hull diving silhouette",
+      "tier": "critical",
+      "passIds": [
+        "blockout"
+      ],
+      "minimumScore": 0.8,
+      "mustPass": true,
+      "componentRefs": [
+        "hull",
+        "tread-skirt"
+      ],
+      "evidenceRefs": [
+        "hull-body"
+      ]
+    },
+    {
+      "id": "spiral-cone-profile",
+      "name": "Spiral cone profile",
+      "tier": "critical",
+      "passIds": [
+        "blockout",
+        "form-refinement"
+      ],
+      "minimumScore": 0.8,
+      "mustPass": true,
+      "componentRefs": [
+        "drill-bit"
+      ],
+      "evidenceRefs": [
+        "drill-bit"
+      ]
+    },
+    {
+      "id": "canopy-and-pilot",
+      "name": "Canopy wrap and blob pilot",
+      "tier": "critical",
+      "passIds": [
+        "structural-pass"
+      ],
+      "minimumScore": 0.8,
+      "mustPass": true,
+      "componentRefs": [
+        "canopy",
+        "pilot"
+      ],
+      "evidenceRefs": [
+        "canopy-glass",
+        "pilot"
+      ]
+    },
+    {
+      "id": "hatch-and-pills",
+      "name": "Hatch port and indicator pills",
+      "tier": "important",
+      "passIds": [
+        "structural-pass",
+        "form-refinement"
+      ],
+      "minimumScore": 0.7,
+      "mustPass": false,
+      "componentRefs": [
+        "hatch-panel",
+        "front-port"
+      ],
+      "evidenceRefs": [
+        "hatch-port",
+        "indicator-pills"
+      ]
+    },
+    {
+      "id": "cel-paint-response",
+      "name": "Cel paint, glass, and spiral albedo",
+      "tier": "critical",
+      "passIds": [
+        "material-pass",
+        "surface-pass"
+      ],
+      "minimumScore": 0.75,
+      "mustPass": true,
+      "componentRefs": [
+        "hull",
+        "drill-bit",
+        "canopy"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "spark-and-outline",
+      "name": "Impact sparks and toon outline",
+      "tier": "important",
+      "passIds": [
+        "lighting-pass"
+      ],
+      "minimumScore": 0.68,
+      "mustPass": false,
+      "componentRefs": [
+        "spark-emitter"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "spin-socket-ready",
+      "name": "Drill spin pivot and sockets",
+      "tier": "important",
+      "passIds": [
+        "interaction-pass"
+      ],
+      "minimumScore": 0.7,
+      "mustPass": false,
+      "componentRefs": [
+        "drill-bit",
+        "hull"
+      ],
+      "evidenceRefs": [
+        "drill-collar"
+      ]
+    }
+  ],
+  "sculptPipeline": {
+    "passGateMode": "locked-sequential",
+    "passOrder": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "currentPass": "blockout",
+    "completedPasses": [],
+    "lastCompletedPass": "",
+    "blockedReason": "blockout requires a browser screenshot and self-correction review before structural-pass unlocks",
+    "nextRequiredEvidence": [
+      "blockout browser render screenshot from your agent's browser/screenshot tool",
+      "side-by-side reference/render comparison sheet",
+      "AI vision score >= 0.7 with layer scores and mismatch critique",
+      "critical semantic feature scores from the same image pair meeting their individual thresholds",
+      "reviewHistory entry for blockout with action=continue"
+    ]
+  },
+  "lookDevTargets": {
+    "qualityPriority": "reference-fidelity",
+    "materialPass": {
+      "albedoPaletteRequired": true,
+      "roughnessVariationRequired": true,
+      "normalOrBumpRequired": true,
+      "localOverridesRequired": true,
+      "minimumTextureResolution": 1024,
+      "preferredTextureResolution": 2048,
+      "independentMapChannels": [
+        "albedo",
+        "roughness",
+        "height",
+        "normal",
+        "ambient-occlusion"
+      ],
+      "requiredSurfaceFrequencyBands": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "geometryReliefRequiredWhenSilhouetteAffected": true,
+      "referencePbrExtraction": {
+        "requiredWhenSourceImagePresent": true,
+        "targetThreshold": 0.7,
+        "stopOnLowConfidence": true,
+        "script": "forge/stage1_intake/extract_pbr_evidence.py",
+        "acceptedLimitation": "single-image extraction is reference-derived inference, not exact photogrammetry"
+      },
+      "mustAvoid": [
+        "single flat albedo per material",
+        "uniform roughness",
+        "albedo texture reused as roughness/height/normal/AO",
+        "single-frequency random noise",
+        "plastic-looking smooth bark, stone, cloth, foliage, or aged material",
+        "local color/detail described only in prose without material masks",
+        "claiming exact PBR recovery when confidence is below the target threshold"
+      ]
+    },
+    "lightingPass": {
+      "requiredTerms": [
+        "key light",
+        "fill light",
+        "rim or environment light",
+        "exposure",
+        "tone mapping",
+        "background",
+        "contact shadow"
+      ],
+      "mustAvoid": [
+        "ambient-only lighting",
+        "flat value range",
+        "missing contact shadow",
+        "reference lighting copied without separating material readability"
+      ]
+    },
+    "screenshotReview": [
+      "Compare albedo palette and local color zones.",
+      "Compare roughness/normal/bump response under light.",
+      "Compare cavity dirt, edge wear, stains, moss, scratches, or other local masks.",
+      "Compare key/fill/rim structure, exposure, tone mapping, background, and contact shadows.",
+      "Capture a neutral-light render to verify material readability without reference lighting.",
+      "Capture a grazing-light close-up to expose flat normals, uniform roughness, tiling, and plastic highlights.",
+      "Capture a reference-matched render from the same camera framing as the source."
+    ]
+  },
+  "actionReadiness": {
+    "contract": "Every macro/meso component should be generated as a stable named Object3D pivot node with a mesh child, action metadata, optional sockets, collider proxy, and destruction metadata.",
+    "defaultRigType": "action-ready-static-rig",
+    "rootMotionNode": "root",
+    "requiredComponentFields": [
+      "id",
+      "parent",
+      "transform",
+      "attachment for child appendages, connectors, limbs, tubes, handles, legs, horns, wings, branches, or cables",
+      "actionProfile.animationRole",
+      "actionProfile.pivot",
+      "actionProfile.collider",
+      "actionProfile.destruction"
+    ],
+    "transformChannels": [
+      "translate",
+      "rotate",
+      "scale",
+      "bend",
+      "twist",
+      "detach",
+      "visibility",
+      "material-state"
+    ],
+    "authoringRules": [
+      "Do not collapse independently movable parts into one mesh.",
+      "Put transforms on component pivot groups, not only on raw meshes.",
+      "For attached child parts, put the pivot at the semantic root/socket and build visible geometry from localStart to localEnd.",
+      "Represent hinge, socket, detachable, and breakable intent even when no animation is implemented yet.",
+      "Use simplified collider proxies for runtime physics instead of visual mesh colliders by default."
+    ],
+    "destructionPolicy": {
+      "defaultBreakable": false,
+      "fractureGroupNaming": "Use stable semantic names such as body-shell, left-hinge, glass-panel, branch-segment.",
+      "debrisStrategy": "Prefer detachable component groups and a small number of procedural fragments over random mesh explosion."
+    }
+  },
+  "assumptions": [
+    "Hidden sides continue the same yellow hull and black/white spiral language.",
+    "The vehicle is bilaterally symmetric about the diving axis even though the illustration is 3/4.",
+    "Cel outline is part of the identity, implemented as inverted-hull geometry rather than a texture."
+  ],
+  "coordinateFrame": {
+    "front": "+Z toward the three-quarter camera",
+    "up": "+Y",
+    "forward": "drill axis toward -Y",
+    "scaleReference": "hull height = 1.0"
+  },
+  "silhouette": {
+    "boundingShape": "rounded vertical capsule: boxy hull over a downward cone",
+    "aspectRatios": [
+      "height:width ~ 2.1",
+      "hull depth slightly less than width"
+    ],
+    "symmetry": "approximate bilateral about the diving axis, illustration is 3/4 so the far side is inferred",
+    "dominantCurves": [
+      "hull chamfer",
+      "canopy ellipse",
+      "conical drill taper",
+      "helical flute"
+    ],
+    "negativeSpaces": [
+      "canopy interior around the pilot",
+      "gap at the hull/drill collar"
+    ],
+    "landmarks": [
+      "wrap canopy",
+      "front hatch",
+      "spiral drill tip",
+      "impact sparks"
+    ]
+  },
+  "viewEvidence": [
+    {
+      "id": "full-object",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0,
+        "units": "normalized"
+      },
+      "observations": [
+        "full library-capsule illustration"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "hull-body",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.26,
+        "y": 0.2,
+        "width": 0.46,
+        "height": 0.36,
+        "units": "normalized"
+      },
+      "observations": [
+        "yellow chamfered hull"
+      ],
+      "confidence": 0.86
+    },
+    {
+      "id": "canopy-glass",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.32,
+        "y": 0.16,
+        "width": 0.34,
+        "height": 0.18,
+        "units": "normalized"
+      },
+      "observations": [
+        "wrap glass"
+      ],
+      "confidence": 0.84
+    },
+    {
+      "id": "pilot",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.42,
+        "y": 0.2,
+        "width": 0.12,
+        "height": 0.1,
+        "units": "normalized"
+      },
+      "observations": [
+        "white blob, dot eyes, pink cheeks"
+      ],
+      "confidence": 0.88
+    },
+    {
+      "id": "hatch-port",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.38,
+        "y": 0.32,
+        "width": 0.16,
+        "height": 0.12,
+        "units": "normalized"
+      },
+      "observations": [
+        "inset rectangular port with red accent"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "drill-bit",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.36,
+        "y": 0.5,
+        "width": 0.26,
+        "height": 0.32,
+        "units": "normalized"
+      },
+      "observations": [
+        "black/white spiral cone"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "drill-collar",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.36,
+        "y": 0.46,
+        "width": 0.26,
+        "height": 0.08,
+        "units": "normalized"
+      },
+      "observations": [
+        "hull-to-drill join"
+      ],
+      "confidence": 0.78
+    },
+    {
+      "id": "indicator-pills",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.22,
+        "y": 0.34,
+        "width": 0.12,
+        "height": 0.1,
+        "units": "normalized"
+      },
+      "observations": [
+        "red/pink circular lights"
+      ],
+      "confidence": 0.82
+    }
+  ],
+  "componentTree": [
+    {
+      "id": "hull",
+      "name": "Yellow hull",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.95,
+      "confidence": 0.84,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Yellow hull is a discrete comic-style solid assembled from a box primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.045,
+          "segments": 3
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": null,
+      "attachment": null,
+      "dimensions": {
+        "width": 0.92,
+        "height": 0.78,
+        "depth": 0.72,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.92,
+          0.78,
+          0.72
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "root",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [
+          {
+            "id": "drill-mount",
+            "localPosition": [
+              0.0,
+              -0.42,
+              0.06
+            ]
+          },
+          {
+            "id": "canopy-seat",
+            "localPosition": [
+              0.0,
+              0.38,
+              0.12
+            ]
+          },
+          {
+            "id": "light-rail",
+            "localPosition": [
+              0.0,
+              0.02,
+              0.0
+            ]
+          }
+        ],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "hull",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "hull-paint"
+        }
+      },
+      "material": "hull-paint",
+      "materialLayers": [
+        "hull-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "hull-chamfer",
+          "kind": "bevel",
+          "description": "Soft chamfer on the yellow hull so the silhouette is rounded, not cubic.",
+          "placement": "outer box edges",
+          "size": 0.05,
+          "orientation": "object-space",
+          "geometryEffect": true,
+          "materialEffect": false,
+          "confidence": 0.88
+        },
+        {
+          "id": "hull-panel-line",
+          "kind": "linework",
+          "description": "Dark inset panel line around the front hatch.",
+          "placement": "front face",
+          "size": 0.015,
+          "orientation": "object-space",
+          "geometryEffect": false,
+          "materialEffect": true,
+          "confidence": 0.8
+        },
+        {
+          "id": "toon-outline",
+          "kind": "contour",
+          "description": "Thick black inverted-hull outline on every hero part.",
+          "placement": "silhouette",
+          "size": 0.025,
+          "orientation": "object-space",
+          "geometryEffect": false,
+          "materialEffect": true,
+          "confidence": 0.95
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(253, 233, 79, 1.0)",
+        "secondaryAlbedo": "rgba(236, 196, 42, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.9
+      }
+    },
+    {
+      "id": "canopy",
+      "name": "Wrap canopy",
+      "level": "macro",
+      "role": "canopy",
+      "importance": 0.9,
+      "confidence": 0.84,
+      "primitive": "sphere",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Wrap canopy is a discrete comic-style solid assembled from a sphere primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "hull",
+      "attachment": null,
+      "dimensions": {
+        "width": 0.72,
+        "height": 0.42,
+        "depth": 0.62,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.38,
+          0.16
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.72,
+          0.42,
+          0.62
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "sphere",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "sphere proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "canopy",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "canopy-glass"
+        }
+      },
+      "material": "canopy-glass",
+      "materialLayers": [
+        "canopy-glass"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "canopy-rim",
+          "kind": "contour",
+          "description": "Thick black rim where glass meets hull.",
+          "placement": "glass/hull junction",
+          "size": 0.03,
+          "orientation": "object-space",
+          "geometryEffect": false,
+          "materialEffect": true,
+          "confidence": 0.86
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(186, 230, 242, 0.55)",
+        "secondaryAlbedo": "rgba(255, 255, 255, 0.35)",
+        "materialClass": "glass",
+        "materialClassConfidence": 0.84
+      }
+    },
+    {
+      "id": "drill-bit",
+      "name": "Spiral drill",
+      "level": "macro",
+      "role": "tool",
+      "importance": 0.96,
+      "confidence": 0.84,
+      "primitive": "cone",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Spiral drill is a discrete comic-style solid assembled from a cone primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "hull",
+      "attachment": {
+        "parentSocket": "drill-mount",
+        "localStart": [
+          0.0,
+          -0.36,
+          0.06
+        ],
+        "localEnd": [
+          0.0,
+          -1.18,
+          0.1
+        ],
+        "contactType": "embed",
+        "baseRadius": 0.22,
+        "endRadius": 0.02,
+        "embedDepth": 0.04,
+        "gapTolerance": 0.012,
+        "evidenceRefs": [
+          "full-object"
+        ]
+      },
+      "dimensions": {
+        "width": 0.42,
+        "height": 0.95,
+        "depth": 0.42,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          -0.72,
+          0.08
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.42,
+          0.95,
+          0.42
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "spin",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": true,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "capsule",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "capsule proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "drill-bit",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "drill-metal"
+        }
+      },
+      "material": "drill-metal",
+      "materialLayers": [
+        "drill-metal"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "spiral-flute",
+          "kind": "groove",
+          "description": "Helical black/white screw flute wrapping the cone.",
+          "placement": "cone surface",
+          "size": 0.07,
+          "orientation": "object-space",
+          "geometryEffect": true,
+          "materialEffect": false,
+          "confidence": 0.92
+        },
+        {
+          "id": "collar-seam",
+          "kind": "seam",
+          "description": "Join ring where the cone meets the hull.",
+          "placement": "proximal cone",
+          "size": 0.03,
+          "orientation": "object-space",
+          "geometryEffect": false,
+          "materialEffect": false,
+          "confidence": 0.82
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(18, 18, 20, 1.0)",
+        "secondaryAlbedo": "rgba(245, 245, 245, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.88
+      }
+    },
+    {
+      "id": "canopy-frame",
+      "name": "Canopy frame",
+      "level": "meso",
+      "role": "trim",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "torus",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Canopy frame is a discrete comic-style solid assembled from a torus primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "hull",
+      "attachment": null,
+      "dimensions": {
+        "width": 0.78,
+        "height": 0.08,
+        "depth": 0.58,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.32,
+          0.14
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.78,
+          0.08,
+          0.58
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "canopy-frame",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "hull-paint"
+        }
+      },
+      "material": "hull-paint",
+      "materialLayers": [
+        "hull-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(20, 20, 22, 1.0)",
+        "secondaryAlbedo": "rgba(40, 40, 44, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.8
+      }
+    },
+    {
+      "id": "hatch-panel",
+      "name": "Front hatch",
+      "level": "meso",
+      "role": "panel",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Front hatch is a discrete comic-style solid assembled from a box primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.045,
+          "segments": 3
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "hull",
+      "attachment": null,
+      "dimensions": {
+        "width": 0.22,
+        "height": 0.28,
+        "depth": 0.06,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.06,
+          0.38
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.22,
+          0.28,
+          0.06
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "hatch-panel",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "hull-paint"
+        }
+      },
+      "material": "hull-paint",
+      "materialLayers": [
+        "hull-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "port-inset",
+          "kind": "groove",
+          "description": "Recessed rectangular port with a red inner plate.",
+          "placement": "front hatch",
+          "size": 0.04,
+          "orientation": "object-space",
+          "geometryEffect": true,
+          "materialEffect": false,
+          "confidence": 0.8
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(236, 196, 42, 1.0)",
+        "secondaryAlbedo": "rgba(220, 64, 64, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.82
+      }
+    },
+    {
+      "id": "pilot",
+      "name": "Blob pilot",
+      "level": "meso",
+      "role": "occupant",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "sphere",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Blob pilot is a discrete comic-style solid assembled from a sphere primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "canopy",
+      "attachment": null,
+      "dimensions": {
+        "width": 0.22,
+        "height": 0.22,
+        "depth": 0.22,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.02,
+          0.04
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.22,
+          0.22,
+          0.22
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "sphere",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "sphere proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "pilot",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "pilot-vinyl"
+        }
+      },
+      "material": "pilot-vinyl",
+      "materialLayers": [
+        "pilot-vinyl"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "pilot-cheeks",
+          "kind": "decal",
+          "description": "Pink circular cheeks on the white blob.",
+          "placement": "face",
+          "size": 0.03,
+          "orientation": "object-space",
+          "geometryEffect": false,
+          "materialEffect": false,
+          "confidence": 0.84
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(250, 250, 252, 1.0)",
+        "secondaryAlbedo": "rgba(244, 154, 176, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.9
+      }
+    },
+    {
+      "id": "hull-collar",
+      "name": "Drill collar",
+      "level": "meso",
+      "role": "collar",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "cylinder",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Drill collar is a discrete comic-style solid assembled from a cylinder primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "hull",
+      "attachment": {
+        "parentSocket": "drill-mount",
+        "localStart": [
+          0.0,
+          -0.3,
+          0.06
+        ],
+        "localEnd": [
+          0.0,
+          -0.44,
+          0.06
+        ],
+        "contactType": "overlap",
+        "baseRadius": 0.18,
+        "endRadius": 0.18,
+        "embedDepth": 0.04,
+        "gapTolerance": 0.012,
+        "evidenceRefs": [
+          "full-object"
+        ]
+      },
+      "dimensions": {
+        "width": 0.36,
+        "height": 0.12,
+        "depth": 0.36,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          -0.38,
+          0.06
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.36,
+          0.12,
+          0.36
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "hull-collar",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "drill-metal"
+        }
+      },
+      "material": "drill-metal",
+      "materialLayers": [
+        "drill-metal"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(24, 24, 28, 1.0)",
+        "secondaryAlbedo": "rgba(60, 60, 66, 1.0)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.8
+      }
+    },
+    {
+      "id": "spark-emitter",
+      "name": "Impact sparks",
+      "level": "meso",
+      "role": "emitter",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "cone",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Impact sparks is a discrete comic-style solid assembled from a cone primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "drill-bit",
+      "attachment": {
+        "parentSocket": "drill-mount",
+        "localStart": [
+          0.0,
+          -1.1,
+          0.1
+        ],
+        "localEnd": [
+          0.0,
+          -1.28,
+          0.12
+        ],
+        "contactType": "butt",
+        "baseRadius": 0.12,
+        "endRadius": 0.02,
+        "embedDepth": 0.04,
+        "gapTolerance": 0.012,
+        "evidenceRefs": [
+          "full-object"
+        ]
+      },
+      "dimensions": {
+        "width": 0.28,
+        "height": 0.22,
+        "depth": 0.28,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          -0.48,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.28,
+          0.22,
+          0.28
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "spark-emitter",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "spark-emissive"
+        }
+      },
+      "material": "spark-emissive",
+      "materialLayers": [
+        "spark-emissive"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(255, 226, 122, 1.0)",
+        "secondaryAlbedo": "rgba(255, 176, 48, 1.0)",
+        "materialClass": "unknown",
+        "materialClassConfidence": 0.7
+      }
+    },
+    {
+      "id": "cockpit-dash",
+      "name": "Cockpit dash",
+      "level": "meso",
+      "role": "interior",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Cockpit dash is a discrete comic-style solid assembled from a box primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.045,
+          "segments": 3
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "hull",
+      "attachment": null,
+      "dimensions": {
+        "width": 0.28,
+        "height": 0.06,
+        "depth": 0.16,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.22,
+          0.18
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.28,
+          0.06,
+          0.16
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "cockpit-dash",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "hull-paint"
+        }
+      },
+      "material": "hull-paint",
+      "materialLayers": [
+        "hull-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(253, 233, 79, 1.0)",
+        "secondaryAlbedo": "rgba(232, 196, 48, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.86
+      }
+    },
+    {
+      "id": "tread-skirt",
+      "name": "Side skirt",
+      "level": "meso",
+      "role": "fairing",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Side skirt is a discrete comic-style solid assembled from a box primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.045,
+          "segments": 3
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "hull",
+      "attachment": null,
+      "dimensions": {
+        "width": 1.02,
+        "height": 0.16,
+        "depth": 0.58,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          -0.12,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.02,
+          0.16,
+          0.58
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "tread-skirt",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "hull-paint"
+        }
+      },
+      "material": "hull-paint",
+      "materialLayers": [
+        "hull-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(253, 233, 79, 1.0)",
+        "secondaryAlbedo": "rgba(232, 196, 48, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.86
+      }
+    },
+    {
+      "id": "front-port",
+      "name": "Red port plate",
+      "level": "meso",
+      "role": "accent",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Red port plate is a discrete comic-style solid assembled from a box primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.045,
+          "segments": 3
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "hatch-panel",
+      "attachment": null,
+      "dimensions": {
+        "width": 0.1,
+        "height": 0.08,
+        "depth": 0.02,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.0,
+          -0.02,
+          0.04
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.1,
+          0.08,
+          0.02
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "front-port",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "spark-emissive"
+        }
+      },
+      "material": "spark-emissive",
+      "materialLayers": [
+        "spark-emissive"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(253, 233, 79, 1.0)",
+        "secondaryAlbedo": "rgba(232, 196, 48, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.86
+      }
+    },
+    {
+      "id": "intake-vent",
+      "name": "Side intake",
+      "level": "meso",
+      "role": "vent",
+      "importance": 0.82,
+      "confidence": 0.84,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Side intake is a discrete comic-style solid assembled from a box primitive, not a continuous organic sculpt.",
+      "geometryDescriptor": {
+        "topologyIntent": "cel-shaded hard-surface reconstruction",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.045,
+          "segments": 3
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "smooth vertex normals with inverted-hull outline"
+      },
+      "parent": "hull",
+      "attachment": null,
+      "dimensions": {
+        "width": 0.08,
+        "height": 0.14,
+        "depth": 0.18,
+        "units": "relative",
+        "confidence": 0.84
+      },
+      "transform": {
+        "position": [
+          0.42,
+          0.04,
+          0.1
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.08,
+          0.14,
+          0.18
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "confidence": 0.8
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "isTrigger": false,
+          "notes": "box proxy"
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "intake-vent",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "hull-paint"
+        }
+      },
+      "material": "hull-paint",
+      "materialLayers": [
+        "hull-paint"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.22,
+        "microRoughness": 0.04,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "none — textureless cel fill",
+        "displacementPattern": "",
+        "occlusionPattern": "cavity darkening at seams and inset ports",
+        "edgeWearPattern": "hard black outline instead of photographic wear",
+        "notes": "Identity is silhouette, flat colour regions, and outline, not PBR maps."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "form-refinement",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(253, 233, 79, 1.0)",
+        "secondaryAlbedo": "rgba(232, 196, 48, 1.0)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.86
+      }
+    }
+  ],
+  "materials": [
+    {
+      "id": "hull-paint",
+      "name": "Caterpillar yellow hull paint",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "qualityTier": "hero",
+      "baseColor": "#FDE94F",
+      "color": "#FDE94F",
+      "albedo": {
+        "dominant": "#FDE94F",
+        "secondary": [
+          "#E8C42A",
+          "#FFF7A0"
+        ],
+        "samplingNotes": "Sampled from the GemCore library-capsule illustration; lighting removed by choosing mid-tone cel fills, not highlight pixels."
+      },
+      "colorVariation": {
+        "palette": [
+          "#FDE94F",
+          "#E8C42A",
+          "#FFF7A0"
+        ],
+        "pattern": "hard-region",
+        "amplitude": 0.08,
+        "regionalMasks": [
+          "seam-darken"
+        ]
+      },
+      "roughness": {
+        "base": 0.42,
+        "variation": 0.06,
+        "map": "independent-cel-fill",
+        "localResponse": "slightly lower roughness on highlight facets"
+      },
+      "metalness": {
+        "base": 0.04,
+        "variation": 0.0
+      },
+      "clearcoat": 0.15,
+      "clearcoatRoughness": 0.2,
+      "emissive": "#000000",
+      "emissiveIntensity": 0.0,
+      "transmission": 0.0,
+      "thickness": 0.0,
+      "ior": 1.5,
+      "ambientOcclusion": {
+        "cavityStrength": 0.2,
+        "contactShadowBias": 0.25,
+        "notes": "Darken inset ports, crystal roots, and hull/drill collar."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [
+        {
+          "id": "hatch-shadow",
+          "region": "front inset",
+          "roughness": 0.5,
+          "color": "#E0B81C"
+        }
+      ],
+      "textureless": {
+        "declared": true,
+        "evidence": [
+          "library-capsule-2x.jpg and hero-capsule.jpg: cel-shaded illustration with flat colour regions and hard black outlines",
+          "no grain, print, pore, or photographic microstructure is resolvable on the hull, drill, crystals, or craft"
+        ]
+      },
+      "shaderNotes": [
+        "Cel-shaded reconstruction: MeshToonMaterial or MeshPhysicalMaterial with a hard outline hull.",
+        "Do not invent photographic grain. Colour regions are flat with black contour."
+      ],
+      "notes": "Caterpillar yellow hull paint"
+    },
+    {
+      "id": "drill-metal",
+      "name": "Spiral drill metal",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "qualityTier": "hero",
+      "baseColor": "#141416",
+      "color": "#141416",
+      "albedo": {
+        "dominant": "#141416",
+        "secondary": [
+          "#F5F5F5",
+          "#2A2A30"
+        ],
+        "samplingNotes": "Sampled from the GemCore library-capsule illustration; lighting removed by choosing mid-tone cel fills, not highlight pixels."
+      },
+      "colorVariation": {
+        "palette": [
+          "#141416",
+          "#F5F5F5",
+          "#2A2A30"
+        ],
+        "pattern": "hard-region",
+        "amplitude": 0.08,
+        "regionalMasks": [
+          "seam-darken"
+        ]
+      },
+      "roughness": {
+        "base": 0.22,
+        "variation": 0.06,
+        "map": "independent-cel-fill",
+        "localResponse": "slightly lower roughness on highlight facets"
+      },
+      "metalness": {
+        "base": 0.55,
+        "variation": 0.0
+      },
+      "clearcoat": 0.0,
+      "clearcoatRoughness": 0.2,
+      "emissive": "#000000",
+      "emissiveIntensity": 0.0,
+      "transmission": 0.0,
+      "thickness": 0.0,
+      "ior": 1.5,
+      "ambientOcclusion": {
+        "cavityStrength": 0.2,
+        "contactShadowBias": 0.25,
+        "notes": "Darken inset ports, crystal roots, and hull/drill collar."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [
+        {
+          "id": "drill-highlight-streak",
+          "region": "leading helical facet",
+          "roughness": 0.08,
+          "color": "#FFFFFF"
+        }
+      ],
+      "textureless": {
+        "declared": true,
+        "evidence": [
+          "library-capsule-2x.jpg and hero-capsule.jpg: cel-shaded illustration with flat colour regions and hard black outlines",
+          "no grain, print, pore, or photographic microstructure is resolvable on the hull, drill, crystals, or craft"
+        ]
+      },
+      "shaderNotes": [
+        "Cel-shaded reconstruction: MeshToonMaterial or MeshPhysicalMaterial with a hard outline hull.",
+        "Do not invent photographic grain. Colour regions are flat with black contour."
+      ],
+      "notes": "Spiral drill metal"
+    },
+    {
+      "id": "canopy-glass",
+      "name": "Wrap canopy glass",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "qualityTier": "hero",
+      "baseColor": "#BAE6F2",
+      "color": "#BAE6F2",
+      "albedo": {
+        "dominant": "#BAE6F2",
+        "secondary": [
+          "#FFFFFF",
+          "#7FB7C9"
+        ],
+        "samplingNotes": "Sampled from the GemCore library-capsule illustration; lighting removed by choosing mid-tone cel fills, not highlight pixels."
+      },
+      "colorVariation": {
+        "palette": [
+          "#BAE6F2",
+          "#FFFFFF",
+          "#7FB7C9"
+        ],
+        "pattern": "hard-region",
+        "amplitude": 0.08,
+        "regionalMasks": [
+          "seam-darken"
+        ]
+      },
+      "roughness": {
+        "base": 0.08,
+        "variation": 0.06,
+        "map": "independent-cel-fill",
+        "localResponse": "slightly lower roughness on highlight facets"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "clearcoat": 0.4,
+      "clearcoatRoughness": 0.2,
+      "emissive": "#000000",
+      "emissiveIntensity": 0.0,
+      "transmission": 0.55,
+      "thickness": 0.12,
+      "ior": 1.45,
+      "ambientOcclusion": {
+        "cavityStrength": 0.2,
+        "contactShadowBias": 0.25,
+        "notes": "Darken inset ports, crystal roots, and hull/drill collar."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [],
+      "textureless": {
+        "declared": true,
+        "evidence": [
+          "library-capsule-2x.jpg and hero-capsule.jpg: cel-shaded illustration with flat colour regions and hard black outlines",
+          "no grain, print, pore, or photographic microstructure is resolvable on the hull, drill, crystals, or craft"
+        ]
+      },
+      "shaderNotes": [
+        "Cel-shaded reconstruction: MeshToonMaterial or MeshPhysicalMaterial with a hard outline hull.",
+        "Do not invent photographic grain. Colour regions are flat with black contour."
+      ],
+      "notes": "Wrap canopy glass"
+    },
+    {
+      "id": "pilot-vinyl",
+      "name": "Pilot vinyl",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "qualityTier": "hero",
+      "baseColor": "#FAFAFC",
+      "color": "#FAFAFC",
+      "albedo": {
+        "dominant": "#FAFAFC",
+        "secondary": [
+          "#F49AB0",
+          "#111111"
+        ],
+        "samplingNotes": "Sampled from the GemCore library-capsule illustration; lighting removed by choosing mid-tone cel fills, not highlight pixels."
+      },
+      "colorVariation": {
+        "palette": [
+          "#FAFAFC",
+          "#F49AB0",
+          "#111111"
+        ],
+        "pattern": "hard-region",
+        "amplitude": 0.08,
+        "regionalMasks": [
+          "seam-darken"
+        ]
+      },
+      "roughness": {
+        "base": 0.48,
+        "variation": 0.06,
+        "map": "independent-cel-fill",
+        "localResponse": "slightly lower roughness on highlight facets"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "clearcoat": 0.0,
+      "clearcoatRoughness": 0.2,
+      "emissive": "#000000",
+      "emissiveIntensity": 0.0,
+      "transmission": 0.0,
+      "thickness": 0.0,
+      "ior": 1.5,
+      "ambientOcclusion": {
+        "cavityStrength": 0.2,
+        "contactShadowBias": 0.25,
+        "notes": "Darken inset ports, crystal roots, and hull/drill collar."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [
+        {
+          "id": "cheek-blush",
+          "region": "cheeks",
+          "color": "#F49AB0"
+        }
+      ],
+      "textureless": {
+        "declared": true,
+        "evidence": [
+          "library-capsule-2x.jpg and hero-capsule.jpg: cel-shaded illustration with flat colour regions and hard black outlines",
+          "no grain, print, pore, or photographic microstructure is resolvable on the hull, drill, crystals, or craft"
+        ]
+      },
+      "shaderNotes": [
+        "Cel-shaded reconstruction: MeshToonMaterial or MeshPhysicalMaterial with a hard outline hull.",
+        "Do not invent photographic grain. Colour regions are flat with black contour."
+      ],
+      "notes": "Pilot vinyl"
+    },
+    {
+      "id": "spark-emissive",
+      "name": "Impact spark",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "qualityTier": "hero",
+      "baseColor": "#FFE27A",
+      "color": "#FFE27A",
+      "albedo": {
+        "dominant": "#FFE27A",
+        "secondary": [
+          "#FFB030",
+          "#FFFFFF"
+        ],
+        "samplingNotes": "Sampled from the GemCore library-capsule illustration; lighting removed by choosing mid-tone cel fills, not highlight pixels."
+      },
+      "colorVariation": {
+        "palette": [
+          "#FFE27A",
+          "#FFB030",
+          "#FFFFFF"
+        ],
+        "pattern": "hard-region",
+        "amplitude": 0.08,
+        "regionalMasks": [
+          "seam-darken"
+        ]
+      },
+      "roughness": {
+        "base": 0.35,
+        "variation": 0.06,
+        "map": "independent-cel-fill",
+        "localResponse": "slightly lower roughness on highlight facets"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "clearcoat": 0.0,
+      "clearcoatRoughness": 0.2,
+      "emissive": "#FFE27A",
+      "emissiveIntensity": 2.4,
+      "transmission": 0.0,
+      "thickness": 0.0,
+      "ior": 1.5,
+      "ambientOcclusion": {
+        "cavityStrength": 0.2,
+        "contactShadowBias": 0.25,
+        "notes": "Darken inset ports, crystal roots, and hull/drill collar."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [
+        {
+          "id": "indicator-glow",
+          "region": "side pills",
+          "emissive": "#FF4B4B",
+          "roughness": 0.3
+        }
+      ],
+      "textureless": {
+        "declared": true,
+        "evidence": [
+          "library-capsule-2x.jpg and hero-capsule.jpg: cel-shaded illustration with flat colour regions and hard black outlines",
+          "no grain, print, pore, or photographic microstructure is resolvable on the hull, drill, crystals, or craft"
+        ]
+      },
+      "shaderNotes": [
+        "Cel-shaded reconstruction: MeshToonMaterial or MeshPhysicalMaterial with a hard outline hull.",
+        "Do not invent photographic grain. Colour regions are flat with black contour."
+      ],
+      "notes": "Impact spark"
+    }
+  ],
+  "repetitionSystems": [
+    {
+      "id": "indicator-pills",
+      "name": "Side indicator pills",
+      "level": "micro",
+      "parent": "hull",
+      "primitive": "sphere",
+      "material": "spark-emissive",
+      "count": 4,
+      "instanceScale": [
+        0.055,
+        0.04,
+        0.055
+      ],
+      "placement": {
+        "mode": "radial",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "radius": 0.95,
+        "startAngleDeg": 20
+      },
+      "buildsGeometry": true,
+      "realization": "instanced-geometry",
+      "notes": "Red/pink circular lights on the yellow hull."
+    }
+  ],
+  "buildPasses": [
+    {
+      "id": "blockout",
+      "goal": "Match macro silhouette and proportions.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Silhouette reads correctly without materials.",
+        "Quality contract has named all required macro feature groups before code generation.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "structural-pass",
+      "goal": "Build the component hierarchy implied by the pre-spec complexity assessment.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro, meso, and repeated structures meet qualityContract.minimumSpecDepth.",
+        "Parent-child relations, joints, seams, sockets, and contact points are explicit.",
+        "Every attached child appendage/connector has parentSocket, localStart/localEnd, contactType, embedDepth or overlap, and gapTolerance.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "form-refinement",
+      "goal": "Refine shape, deformation, bevels, tapers, curves, asymmetry, and visible local geometry.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+        "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "material-pass",
+      "goal": "Match material color, roughness, bump, and local variation.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Reference-derived albedo palette records dominant, secondary, and accent colors per visible material.",
+        "Each important material defines roughness variation and at least one normal/bump/displacement response.",
+        "Local material overrides, dirt/wear/stains/moss/chips/scratches or equivalent masks are tied to evidenceRefs.",
+        "Thin, transparent, reflective, wet, or fibrous materials document alpha/transmission/clearcoat/metalness/fiber response when relevant.",
+        "Generated preview uses procedural albedo/roughness/bump texture or vertex color variation instead of one flat color.",
+        "Generated preview uses independent PBR maps at 1024px or higher for the quality-first tier.",
+        "If source pixels are available, referencePbr extraction passed at confidence >= 0.7 or the pass is stopped/requesting better references.",
+        "Macro, meso, and micro surface frequency bands are visible at the intended review distance without obvious tiling.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "surface-pass",
+      "goal": "Add procedural surface locality such as normal/bump/displacement, AO, dirt, stains, chips, grain, moss, scratches, and wear.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Every required material feature group has local overrides or surfaceDetail tied to evidenceRefs.",
+        "A grazing-angle close-up proves that normal/height detail breaks highlights naturally and does not read as smooth plastic.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "lighting-pass",
+      "goal": "Make material and form readable under neutral turntable lighting plus optional reference lighting.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "lightingFromPhoto identifies key light direction/color/intensity, fill light, rim or environment light, and ambient color.",
+        "Exposure, tone mapping, background color/gradient, shadow softness, and contact shadow behavior are specified.",
+        "Lighting does not hide geometry/material gaps and screenshots can be compared fairly to the reference.",
+        "Neutral, grazing, and reference-matched lighting checks distinguish material errors from lighting errors.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "interaction-pass",
+      "goal": "Make the model ready for future animation, transformation, physics, or destruction.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro and movable meso components have stable pivot nodes.",
+        "Sockets, collider proxies, and destruction metadata are present for future runtime actions.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "optimization-pass",
+      "goal": "Protect runtime performance after visual fidelity is accepted.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Triangle count, draw calls, instancing, LOD strategy, and FPS target are documented or verified.",
+        "Repeated detail is instanced or simplified where possible without breaking silhouette/material believability."
+      ]
+    }
+  ],
+  "visualEvidence": [],
+  "reviewHistory": [],
+  "lodPlan": [
+    {
+      "tier": "near",
+      "distance": 0,
+      "strategy": "full component tree and material layers"
+    },
+    {
+      "tier": "far",
+      "distance": 30,
+      "strategy": "merge static components and reduce local feature geometry"
+    }
+  ],
+  "performanceBudget": {
+    "qualityPriority": "reference-fidelity",
+    "targetTriangles": 250000,
+    "maxDrawCalls": 160,
+    "textureSize": 2048,
+    "fpsTarget": 30,
+    "optimizationPolicy": "Reach accepted visual fidelity first, then optimize without removing reference-critical geometry or surface layers."
+  },
+  "lightingFromPhoto": [
+    {
+      "role": "key",
+      "directionHint": [
+        -0.4,
+        0.7,
+        0.5
+      ],
+      "color": "#fff4d6",
+      "intensity": 1.8,
+      "notes": "High-key illustration lighting from upper left."
+    },
+    {
+      "role": "fill",
+      "directionHint": [
+        0.6,
+        0.2,
+        0.4
+      ],
+      "color": "#9ad7e8",
+      "intensity": 0.45,
+      "notes": "Cool teal cave fill."
+    },
+    {
+      "role": "rim",
+      "directionHint": [
+        0.1,
+        0.2,
+        -0.8
+      ],
+      "color": "#ffe27a",
+      "intensity": 0.7,
+      "notes": "Yellow spark rim at the drill tip."
+    },
+    {
+      "role": "ambient",
+      "color": "#3d7f8c",
+      "intensity": 0.55,
+      "notes": "Teal environment. ACES filmic tone mapping, exposure 1.0, contact shadow on a dark ground plane."
+    }
+  ],
+  "proceduralStrategy": [
+    "Block out the illustrated silhouette with rounded-box / cone / cluster primitives.",
+    "Keep a named pivot per macro and meso part so the model is explodable and clickable.",
+    "Rebuild identity with inverted-hull outlines and flat cel fills rather than projected photographs.",
+    "Spin the drill and pulse crystal emissive as action anchors without baking animation into geometry."
+  ],
+  "animationAnchors": [
+    "root pivot node supports whole-object translation, rotation, scale, and visibility changes",
+    "component pivot groups support later local transforms without rebuilding geometry"
+  ],
+  "destructionAnchors": [
+    "actionProfile.destruction.fractureGroup marks detachable or breakable component sets",
+    "component seams and sockets define plausible break points instead of random explosions"
+  ],
+  "risks": [
+    "The reference is a 2D illustration in a busy scene, not an isolated product photo — silhouette IoU against the full frame will under-score a correctly built vehicle.",
+    "Far side, rear, and underside are inferred from comic construction.",
+    "Spiral flutes are a helical form; a UV stripe on a cone is an approximation if the helix is omitted."
+  ],
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "GemCore Drill Rig",
+    "index": {
+      "status": "rebuilt",
+      "reason": "missing",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "gemcore-threejs-reconstructions",
+  "private": true,
+  "description": "Procedural Three.js reconstructions of GemCore marketing and gameplay stills.",
+  "scripts": {
+    "build": "esbuild preview/main.ts --bundle --format=esm --outfile=preview/dist/app.js",
+    "preview": "python3 -m http.server 8765 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
